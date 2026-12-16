@@ -1,4 +1,4 @@
-const CACHE_NAME = 'digital-learning-academy-v2';
+const CACHE_NAME = 'digital-learning-academy-v3';
 
 const CORE_RELATIVE_ASSETS = [
   './',

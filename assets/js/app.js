@@ -434,7 +434,7 @@
           <div class="section-header">
             <h2 class="section-title">${escapeHtml(t('announcementsTitle'))}</h2>
           </div>
-          <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+          <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));">
             ${catalog.announcements
               .map(
                 (ann) => `<article class="surface-card" style="padding:18px;">
@@ -903,8 +903,8 @@
           </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px;">
-          <div class="filter-bar" style="margin-bottom:0;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px;min-width:0;max-width:100%;">
+          <div class="filter-bar" style="margin-bottom:0;flex:1 1 260px;min-width:0;max-width:100%;">
             ${types
               .map(
                 (tp) => `<button type="button" class="filter-btn ${libraryTypeFilter === tp.id ? 'active' : ''}" data-lib-type="${escapeHtml(tp.id)}">${escapeHtml(tp.label)}</button>`

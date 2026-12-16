@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Digital Learning Academy</string>
+    <string name="publisher_name">Prasiddh Bharat</string>
+
+    <!-- Notification Channel -->
+    <string name="notification_channel_id">dla_updates_channel</string>
+    <string name="notification_channel_name">Course &amp; Academy Updates</string>
+    <string name="notification_channel_description">Course releases, new chapters, and learning notifications from Digital Learning Academy.</string>
+    <string name="default_notification_title">Digital Learning Academy</string>
+
+    <!-- Offline / Error Overlay -->
+    <string name="offline_title">You are offline</string>
+    <string name="offline_message">Please check your mobile data or Wi-Fi connection and tap Retry to continue learning.</string>
+    <string name="page_load_error_title">Unable to load page</string>
+    <string name="page_load_error_message">We could not reach Digital Learning Academy right now. Please try again in a moment.</string>
+    <string name="retry_button">Retry</string>
+
+    <!-- Downloads -->
+    <string name="download_started">Downloading %1$s…</string>
+    <string name="download_complete">Download complete: %1$s</string>
+    <string name="download_open_action">Open</string>
+    <string name="download_failed">Could not start download. Please try again.</string>
+    <string name="download_open_error">No app found on your device to open this file.</string>
+    <string name="download_description">Digital Learning Academy resource</string>
+
+    <!-- Share & External Links -->
+    <string name="share_chooser_title">Share via</string>
+    <string name="share_default_subject">Digital Learning Academy by Prasiddh Bharat</string>
+    <string name="external_link_error">No supported app found to open this link.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="update_downloaded_message">A new version of Digital Learning Academy is ready.</string>
+    <string name="update_restart_action">Restart</string>
+</resources>

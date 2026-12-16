@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+
+# Gradle wrapper start script for Digital Learning Academy Android app.
+# Note: Open android-app/ in Android Studio or run `gradle wrapper` once if
+# gradle-wrapper.jar is not yet present locally.
+
+APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+CLASSPATH="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+
+if [ ! -f "$CLASSPATH" ]; then
+  echo "gradle-wrapper.jar not found. Open android-app/ in Android Studio (which uses its bundled Gradle)"
+  echo "or generate the wrapper JAR once with: gradle wrapper --gradle-version 8.9"
+  exit 1
+fi
+
+exec java -Xmx64m -Xms64m -Dorg.gradle.appname=gradlew -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"

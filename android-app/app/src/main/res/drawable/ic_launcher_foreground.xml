@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer gold emblem ring inside adaptive safe zone -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,23A31,31 0 1,1 53.99,23Z"
+        android:strokeWidth="2.5"
+        android:strokeColor="@color/dla_gold" />
+    <!-- Open book left page -->
+    <path
+        android:fillColor="@color/dla_gold"
+        android:pathData="M34,42C39,40 46,40.5 52,44L52,66C46,62.5 39,62 34,64Z" />
+    <!-- Open book right page -->
+    <path
+        android:fillColor="@color/dla_cream"
+        android:pathData="M74,42C69,40 62,40.5 56,44L56,66C62,62.5 69,62 74,64Z" />
+    <!-- Gold bookmark ribbon / spine accent -->
+    <path
+        android:fillColor="@color/dla_gold"
+        android:pathData="M52.8,43.5h2.4v24h-2.4z" />
+    <!-- Subtle academic star accent above book -->
+    <path
+        android:fillColor="@color/dla_gold"
+        android:pathData="M54,31L55.6,34.8L59.5,35.1L56.5,37.7L57.4,41.5L54,39.4L50.6,41.5L51.5,37.7L48.5,35.1L52.4,34.8Z" />
+</vector>

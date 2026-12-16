@@ -11,15 +11,14 @@ object AppConfig {
      * Note: Update this constant (and AndroidManifest.xml deep-link host if changed)
      * before release if deploying to a different verified HTTPS domain or GitHub Pages path.
      */
-    const val BASE_URL = "https://academy.prasiddhbharat.com/"
+    const val BASE_URL = "https://rajeshpalshetkar.github.io/digital-learning-platform/"
 
     /**
      * Hosts permitted to render inside the in-app WebView.
      * Any other HTTPS host opens in the user's external browser.
      */
     val TRUSTED_HOSTS: Set<String> = setOf(
-        "academy.prasiddhbharat.com",
-        "www.academy.prasiddhbharat.com"
+        "rajeshpalshetkar.github.io"
     )
 
     const val EXTRA_TARGET_URL = "com.prasiddhbharat.dla.EXTRA_TARGET_URL"

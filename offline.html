@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a2b">
+  <title>Offline | Digital Learning Academy</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #101a2b;
+      color: #ffffff;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: #17263c;
+      border: 1px solid rgba(213, 173, 104, 0.28);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .mark {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      background: #101a2b;
+      color: #d5ad68;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 24px;
+      border: 1px solid rgba(213, 173, 104, 0.35);
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 10px;
+    }
+    p {
+      color: #c3cede;
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 0 0 22px;
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    a, button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 0;
+    }
+    .primary {
+      background: #d5ad68;
+      color: #101a2b;
+    }
+    .secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">D</div>
+    <h1>You are currently offline</h1>
+    <p>No internet connection was detected. Cached courses and saved lessons remain available on your device.</p>
+    <div class="actions">
+      <a class="primary" href="./">Open Cached App</a>
+      <button class="secondary" type="button" onclick="window.location.reload()">Retry Connection</button>
+    </div>
+  </div>
+</body>
+</html>

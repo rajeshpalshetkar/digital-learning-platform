@@ -8,7 +8,6 @@
   const topBarAction = document.getElementById('top-bar-action');
   const bottomNav = document.getElementById('bottom-nav');
   const desktopNav = document.getElementById('desktop-nav');
-  const offlineBanner = document.getElementById('offline-banner');
   const modalLayer = document.getElementById('modal-layer');
 
   let deferredInstallPrompt = null;
@@ -1280,6 +1279,7 @@
     const isReader = route.view === 'lesson' || route.view === 'appendix';
     document.body.classList.toggle('is-reader', isReader);
     updateNavChrome(route);
+    updateOnlineBanner();
 
     if (route.view === 'lesson') {
       const course = coursesData[route.courseId];
@@ -1639,12 +1639,19 @@
   });
 
   function updateOnlineBanner() {
-    if (!offlineBanner) return;
+    const existing = document.getElementById('offline-banner');
     if (navigator.onLine) {
-      offlineBanner.hidden = true;
-    } else {
-      offlineBanner.textContent = t('offlineNotice');
-      offlineBanner.hidden = false;
+      if (existing) existing.remove();
+      return;
+    }
+    const el = existing || document.createElement('div');
+    el.id = 'offline-banner';
+    el.className = 'offline-banner';
+    el.setAttribute('role', 'status');
+    el.textContent = t('offlineNotice');
+    if (!existing) {
+      const shell = document.querySelector('.app-shell') || document.body;
+      shell.appendChild(el);
     }
   }
 

@@ -499,17 +499,24 @@
           <div class="section-block">
             <h2 class="section-title" style="margin-bottom:12px;">Planned Curriculum Modules</h2>
             <div class="surface-card">
-              ${(catalogCourse.plannedModules || [])
-                .map(
-                  (mod, idx) => `<div class="list-row" style="cursor:default;">
-                    <span class="row-badge tabular-nums">${String(idx + 1).padStart(2, '0')}</span>
-                    <span class="row-content">
-                      <span class="row-title wrap">${escapeHtml(mod)}</span>
-                      <span class="meta-line">Upcoming Module · Planned release</span>
-                    </span>
-                  </div>`
-                )
-                .join('')}
+              ${(catalogCourse.plannedLessons || []).length
+                ? (catalogCourse.plannedLessons || []).map((part, partIdx) => `
+                    <section style="padding:16px;border-bottom:1px solid var(--border-subtle);">
+                      <div class="meta-line"><strong>PART ${String(partIdx + 1).padStart(2, '0')}</strong> · ${(part.lessons || []).length} Lessons</div>
+                      <h3 style="font-size:15px;font-weight:800;margin:6px 0 10px;">${escapeHtml(part.title)}</h3>
+                      <ol style="margin:0;padding-left:22px;display:grid;gap:7px;">
+                        ${(part.lessons || []).map((lesson) => `<li style="font-size:13px;color:var(--ink-muted);">${escapeHtml(lesson)}</li>`).join('')}
+                      </ol>
+                    </section>`).join('')
+                : (catalogCourse.plannedModules || []).map(
+                    (mod, idx) => `<div class="list-row" style="cursor:default;">
+                      <span class="row-badge tabular-nums">${String(idx + 1).padStart(2, '0')}</span>
+                      <span class="row-content">
+                        <span class="row-title wrap">${escapeHtml(mod)}</span>
+                        <span class="meta-line">Upcoming Module · Planned release</span>
+                      </span>
+                    </div>`
+                  ).join('')}
             </div>
           </div>
         </div>

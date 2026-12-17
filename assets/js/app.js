@@ -527,7 +527,7 @@
           <button type="button" class="back-btn" data-nav="courses">${icons('back')} ${escapeHtml(t('navCourses'))}</button>
           <div>
             <div class="meta-line" style="color:#d5ad68;">
-              <strong>MARATHI PRACTICAL HANDBOOK</strong> · ${fullCourse.totalParts} ${escapeHtml(t('partsLabel'))} · ${fullCourse.totalChapters} ${escapeHtml(t('chaptersLabel'))} · ${fullCourse.totalAppendices} Appendices
+              <strong>PROFESSIONAL TRAINING PROGRAMME</strong> · ${fullCourse.totalParts} ${escapeHtml(t('partsLabel'))} · ${fullCourse.totalChapters} Lessons · ${fullCourse.totalAppendices} Appendices
             </div>
             <h1 style="font-family:var(--font-display);font-weight:800;font-size:clamp(26px,4.5vw,38px);margin:10px 0 8px;">${escapeHtml(fullCourse.title)}</h1>
             <p style="color:#d2dae6;margin:0 0 12px;max-width:68ch;">${escapeHtml(fullCourse.description)}</p>
@@ -552,8 +552,8 @@
         <section class="section-block">
           <div class="section-header">
             <div>
-              <h2 class="section-title">अभ्यासक्रमाची अनुक्रमणिका (11 Parts · 90 Chapters)</h2>
-              <p class="section-desc">या अभ्यासक्रमात 11 विभाग, 90 प्रकरणे आणि उपयुक्त परिशिष्टे आहेत.</p>
+              <h2 class="section-title">Course Curriculum (${fullCourse.totalParts} Parts · ${fullCourse.totalChapters} Lessons)</h2>
+              <p class="section-desc">Explore the parts and lessons in this course.</p>
             </div>
           </div>
           ${fullCourse.parts
@@ -650,7 +650,7 @@
       item = course.chapters.find((c) => c.num === chNum) || course.chapters[0];
       if (chNum > 1) prevTarget = `lesson/${course.id}/${chNum - 1}`;
       if (chNum < course.chapters.length) nextTarget = `lesson/${course.id}/${chNum + 1}`;
-      else nextTarget = `appendix/${course.id}/${course.appendices[0].id}`;
+      else if (course.appendices && course.appendices.length) nextTarget = `appendix/${course.id}/${course.appendices[0].id}`;
     }
 
     const done = !isAppendix && store.isChapterCompleted(course.id, item.num);
@@ -685,7 +685,7 @@
 
         <article class="reader-article view-enter">
           <div class="meta-line">
-            <strong>${isAppendix ? escapeHtml(item.code) : `${escapeHtml(item.partCode)} · प्रकरण ${String(item.num).padStart(2, '0')} / 90`}</strong>
+            <strong>${isAppendix ? escapeHtml(item.code) : `${escapeHtml(item.partCode)} · प्रकरण ${String(item.num).padStart(2, '0')} / ${course.totalChapters}`}</strong>
             <span>·</span>
             <span>${item.minutes} min read</span>
             ${done ? `<span>·</span><strong style="color:var(--success);">✓ ${escapeHtml(t('completedLabel'))}</strong>` : ''}

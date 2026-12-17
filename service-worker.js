@@ -1,4 +1,4 @@
-const CACHE_NAME = 'security-training-academy-v5';
+const CACHE_NAME = 'security-training-academy-v6';
 
 const CORE_RELATIVE_ASSETS = [
   './',

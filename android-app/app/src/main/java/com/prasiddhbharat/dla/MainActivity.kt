@@ -271,11 +271,14 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
             val systemAndImeInsets = windowInsets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
             )
+            // The window already fits system bars by default. Applying the bottom
+            // navigation inset again here creates an unwanted blank strip below the
+            // native bottom menu. Keep only horizontal and top insets.
             rootContainer.setPadding(
                 systemAndImeInsets.left,
                 systemAndImeInsets.top,
                 systemAndImeInsets.right,
-                systemAndImeInsets.bottom
+                0
             )
             windowInsets
         }

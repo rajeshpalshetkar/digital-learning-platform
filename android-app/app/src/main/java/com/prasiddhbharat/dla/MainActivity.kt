@@ -325,13 +325,14 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
 
     private fun syncNativeBottomNavigation() {
         val route = webView.url?.substringAfter('#', "home")?.substringBefore('/') ?: "home"
-        nativeBottomNavigation.selectedItemId = when (route) {
+        val selectedId = when (route) {
             "courses", "course", "lesson", "appendix" -> R.id.nav_courses
             "my-learning" -> R.id.nav_learning
             "library" -> R.id.nav_library
             "profile" -> R.id.nav_profile
             else -> R.id.nav_home
         }
+        nativeBottomNavigation.menu.findItem(selectedId)?.isChecked = true
     }
 
     private fun resolveLaunchUrl(launchIntent: Intent?): String {

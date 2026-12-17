@@ -25,6 +25,7 @@
   let speechPlaying = false;
   let speechRate = 1;
   let scrollHandler = null;
+  let activeLessonLanguage = 'en';
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -250,8 +251,8 @@
               <div style="font-size:12px;color:var(--ink-muted);">${escapeHtml(t('courseLanguageHelp'))}</div>
             </div>
             <div class="segmented-group" role="group" aria-label="Course content language">
-              <button type="button" class="segmented-btn ${state.preferences.language === 'en' ? 'active' : ''}" data-set-lang="en" aria-pressed="${state.preferences.language === 'en'}">English</button>
-              <button type="button" class="segmented-btn ${state.preferences.language === 'hi' ? 'active' : ''}" data-set-lang="hi" aria-pressed="${state.preferences.language === 'hi'}">हिन्दी</button>
+              <button type="button" class="segmented-btn ${activeLessonLanguage === 'en' ? 'active' : ''}" data-lesson-lang="en" aria-pressed="${activeLessonLanguage === 'en'}">English</button>
+              <button type="button" class="segmented-btn ${activeLessonLanguage === 'hi' ? 'active' : ''}" data-lesson-lang="hi" aria-pressed="${activeLessonLanguage === 'hi'}">हिन्दी</button>
             </div>
           </div>
         </section>
@@ -487,7 +488,7 @@
       else if (course.appendices && course.appendices.length) nextTarget = `appendix/${course.id}/${course.appendices[0].id}`;
     }
 
-    if (item.translations) item = { ...item, ...(item.translations[state.preferences.language] || item.translations.en) };
+    if (item.translations) item = { ...item, ...(item.translations[activeLessonLanguage] || item.translations.en) };
 
     const done = !isAppendix && store.isChapterCompleted(course.id, item.num);
     const bookmarked = !isAppendix && store.isChapterBookmarked(course.id, item.num);
@@ -523,8 +524,8 @@
           ${
             item.translations
               ? `<div class="reader-language-switch" role="group" aria-label="Lesson language" style="display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;">
-                  <button type="button" class="segmented-btn ${state.preferences.language === 'en' ? 'active' : ''}" data-set-lang="en" aria-pressed="${state.preferences.language === 'en'}">English</button>
-                  <button type="button" class="segmented-btn ${state.preferences.language === 'hi' ? 'active' : ''}" data-set-lang="hi" aria-pressed="${state.preferences.language === 'hi'}">हिन्दी</button>
+                  <button type="button" class="segmented-btn ${activeLessonLanguage === 'en' ? 'active' : ''}" data-lesson-lang="en" aria-pressed="${activeLessonLanguage === 'en'}">English</button>
+                  <button type="button" class="segmented-btn ${activeLessonLanguage === 'hi' ? 'active' : ''}" data-lesson-lang="hi" aria-pressed="${activeLessonLanguage === 'hi'}">हिन्दी</button>
                 </div>`
               : ''
           }
@@ -1303,6 +1304,13 @@
     const libAcc = target.closest('[data-lib-access]');
     if (libAcc) {
       libraryAccessFilter = libAcc.getAttribute('data-lib-access');
+      render();
+      return;
+    }
+
+    const lessonLangBtn = target.closest('[data-lesson-lang]');
+    if (lessonLangBtn) {
+      activeLessonLanguage = lessonLangBtn.getAttribute('data-lesson-lang') === 'hi' ? 'hi' : 'en';
       render();
       return;
     }

@@ -47,6 +47,8 @@ window.DLA_I18N = {
     offlineNotice: 'Offline Mode — Cached lessons remain available.',
     installApp: 'Install App',
     installedStatus: 'Installed as App',
+    courseLanguageLabel: 'Course Content Language',
+    courseLanguageHelp: 'Choose the language used for lessons and quizzes.',
     langName: 'English'
   },
   hi: {
@@ -97,6 +99,8 @@ window.DLA_I18N = {
     offlineNotice: 'ऑफ़लाइन मोड — सहेजे गए पाठ उपलब्ध हैं।',
     installApp: 'ऐप इंस्टॉल करें',
     installedStatus: 'ऐप के रूप में इंस्टॉल',
+    courseLanguageLabel: 'कोर्स की भाषा',
+    courseLanguageHelp: 'पाठ और प्रश्नोत्तरी की भाषा चुनें।',
     langName: 'हिन्दी'
   },
   mr: {
@@ -147,6 +151,8 @@ window.DLA_I18N = {
     offlineNotice: 'ऑफलाइन मोड — जतन केलेले पाठ उपलब्ध आहेत.',
     installApp: 'अ‍ॅप इंस्टॉल करा',
     installedStatus: 'अ‍ॅप म्हणून इंस्टॉल केलेले',
+    courseLanguageLabel: 'कोर्सची भाषा',
+    courseLanguageHelp: 'धडे आणि प्रश्नमंजुषेसाठी भाषा निवडा.',
     langName: 'मराठी'
   }
 };

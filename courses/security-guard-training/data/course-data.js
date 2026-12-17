@@ -221,6 +221,120 @@ window.DLA_COURSES_DATA = window.DLA_COURSES_DATA || {};
       checklist:['I know where to find the written screening policy.','I understand the limits of my authority and training.','I can explain the screening process respectfully.','I know how to handle refusal without force or accusation.','I know the response procedure for a suspicious item.']
     },
 
+    13: {
+      "summary": "This lesson teaches security guards to conduct purposeful, systematic and safe patrols. It covers patrol planning, route discipline, observation, hazard recognition, communication, documentation and escalation across Indian workplaces.",
+      "sections": [
+        {
+          "heading": "1. Learning Objectives",
+          "paragraphs": [
+            "Explain why patrols are used and how they support prevention, detection and timely response.",
+            "Prepare for a patrol using post orders, route instructions, timing guidance, equipment checks and risk information.",
+            "Use systematic observation to identify abnormal conditions, safety hazards, security weaknesses and incidents.",
+            "Conduct patrols safely, communicate findings and complete accurate patrol records without exceeding authority."
+          ]
+        },
+        {
+          "heading": "2. Meaning, Purpose and Principles of Security Patrolling",
+          "paragraphs": [
+            "A security patrol is an assigned and purposeful movement through a defined area to observe conditions, check security controls, identify hazards and report concerns. It is not simply walking around or trying to catch someone. A good patrol supports prevention, deterrence, detection, reassurance and early reporting.",
+            "The basic principles are alertness, consistency, route awareness, safety, impartiality, communication and accurate documentation. A visible patrol may discourage unauthorized activity, but it cannot guarantee that an incident will not occur. Guards must not become overconfident or assume that a familiar area is always safe.",
+            "Patrol duties depend on the site. A housing society may require checks of gates, boundary walls, parking areas and common spaces. A hospital may require attention to emergency access, restricted areas and patient privacy. An industrial site may require checks of perimeter fencing, storage zones and designated fire points. Follow the written post orders and supervisor instructions."
+          ]
+        },
+        {
+          "heading": "3. Patrol Planning and Preparation",
+          "paragraphs": [
+            "Before leaving the post, understand the assigned area, route, checkpoints, patrol frequency, reporting method and any restricted locations. Review handover notes, outstanding defects, recent incidents, weather conditions and temporary instructions. Do not invent a route or enter a restricted area without authorization.",
+            "Check required equipment such as a charged radio, torch, duty phone where authorized, keys, access card, approved checklist and suitable footwear or PPE. Test communication equipment according to site procedure. Report a defective torch, low radio battery or missing key before starting; do not silently continue if the defect makes the patrol unsafe.",
+            "Arrange post relief or obtain permission before leaving a fixed post. Confirm who is covering the gate or control point. In a team patrol, agree on roles, communication signals and a safe response if a member becomes separated. Do not disclose patrol timings or security routines to unauthorized people."
+          ]
+        },
+        {
+          "heading": "4. Observation Skills and What to Check",
+          "paragraphs": [
+            "Observe systematically rather than looking randomly. Use a simple sequence: location, people, activity, physical condition and change from normal. Compare what you see with the site’s usual condition and written instructions. Report facts such as “the west boundary light is not working” rather than unsupported conclusions such as “someone is planning a break-in.”",
+            "Check assigned doors, locks, gates, barriers, fences, windows, lighting, alarm indicators, fire exits, emergency routes, access-control points, storage areas and visible signs of damage. Check for water leakage, smoke, unusual odours, exposed wiring, blocked walkways, unsafe stacking or other hazards only from a safe position.",
+            "Notice people or activity in context: an unknown person in a restricted zone, an unattended package, a propped-open secure door or a vehicle in a no-parking emergency lane may require verification. Do not profile people based on clothing, language, caste, religion, gender, disability or appearance. Focus on conduct, location, authorization and observable facts.",
+            "Use all senses carefully, but never touch, taste, open or closely inspect an unknown hazardous object. Do not put yourself in danger to obtain a better view. Keep a safe distance and report the location and visible details."
+          ]
+        },
+        {
+          "heading": "5. Patrol Types and Methods",
+          "paragraphs": [
+            "A foot patrol allows close observation of corridors, staircases, parking areas, boundary lines and common spaces. Walk at a safe pace, remain attentive and avoid distractions. Use designated paths and do not enter unsafe or poorly ventilated spaces without authorization and required precautions.",
+            "A vehicle patrol may cover a large site or perimeter. Follow traffic rules, speed limits, designated routes and vehicle-use instructions. Do not use a moving vehicle for tasks that require safe close inspection. Stop only in permitted locations and never block emergency access.",
+            "A fixed-point or checkpoint patrol requires the guard to verify specified locations and record completion through the approved register, patrol tag or electronic system. A random or varied route may be used only when authorized by site policy; it must not interfere with required checkpoints or create gaps in coverage.",
+            "Patrols may be routine, event-based, emergency-related or focused on a reported defect. The supervisor decides priorities and frequency according to site risk. Guards should not publish patrol schedules or checkpoint locations."
+          ]
+        },
+        {
+          "heading": "6. Personal Safety, Equipment and Emergency Awareness",
+          "paragraphs": [
+            "Maintain awareness of exits, lighting, traffic, stairs, uneven surfaces, animals, weather and other local hazards. Wear required PPE and use a torch safely in low-light areas. Do not climb fences, enter confined spaces, approach exposed electrical equipment or investigate suspected gas, chemical or fire hazards without the required training and authorization.",
+            "If you encounter smoke, fire, a medical emergency, violence, a suspected explosive or an unknown suspicious package, stop the routine patrol and follow the relevant emergency procedure. Move to a safe position, alert the control room or supervisor and request trained responders. Do not touch or move a suspicious item.",
+            "Never patrol alone in an area that the site has designated for team patrol or special authorization. Do not confront a potentially violent person unnecessarily. Keep a safe distance, use calm communication where appropriate and call for assistance. Your safety and the safety of others take priority over property."
+          ]
+        },
+        {
+          "heading": "7. Practical Examples from Indian Security Operations",
+          "paragraphs": [
+            "Residential society: During an evening round, the guard notices that a basement fire door is held open and a corridor light is not working. The guard records the exact locations, informs the supervisor and follows the site process to have both defects addressed. The guard does not wedge the door open or attempt electrical repairs.",
+            "Hospital: During a corridor patrol, a guard sees a trolley obstructing an emergency route and notices a visitor entering a restricted clinical area. The guard promptly informs the responsible staff, helps keep the route clear according to hospital procedure and protects patient privacy. The guard does not discuss patient details with other visitors.",
+            "Factory: During a perimeter round, a guard observes damaged fencing and hears an alarm from a nearby equipment area. The guard does not enter a hazardous zone alone. The guard reports the location, follows the control-room instruction and preserves the scene as directed.",
+            "Commercial building: A patrol guard finds an unlocked office door after closing time. The guard does not search desks or handle documents. The guard checks the assigned procedure, informs the supervisor and waits for an authorized representative if the policy requires one."
+          ]
+        },
+        {
+          "heading": "8. SOP: Conducting and Completing a Patrol",
+          "paragraphs": [
+            "Before patrol: receive the briefing and handover; read current post orders; confirm the route, checkpoints and frequency; check equipment, PPE and communication; arrange relief for any fixed post; and record the patrol start time if required.",
+            "During patrol: follow the approved route; remain alert and avoid personal phone use; observe people, activity and physical conditions; check only assigned controls; maintain safe distance from hazards; and communicate urgent concerns immediately.",
+            "When a defect or incident is found: note the exact location and time; describe only what you directly observed; assess immediate danger from a safe position; alert the control room or supervisor; request the appropriate trained assistance; and follow instructions. Do not touch evidence or suspicious objects unless specifically directed by an authorized responder under an approved procedure.",
+            "After patrol: complete the patrol register or electronic checkpoint record accurately; include missed checkpoints and reasons; record defects, notifications, instructions and follow-up; hand over unresolved issues; and return keys and equipment as required. Never mark a checkpoint complete if it was not visited."
+          ]
+        },
+        {
+          "heading": "9. Do’s, Don’ts and Case Study",
+          "paragraphs": [
+            "DO: follow post orders; check equipment; use the assigned route; remain alert; report exact locations; keep communication available; respect privacy; and record the patrol honestly. DON’T: leave a fixed post without relief; disclose patrol schedules; use a phone while walking or driving; take shortcuts through restricted areas; confront people unnecessarily; touch unknown objects; or falsify checkpoint records.",
+            "Case study: A guard on a night patrol notices that a side gate is not fully closed. No person is visible nearby. The guard stays at a safe position, informs the control room, follows the site’s gate-security procedure and requests the authorized person to secure the gate. The guard records the time, location, observed condition, notification and final status. The guard does not assume that a theft has occurred or leave the rest of the assigned area unattended without arranging coverage.",
+            "Learning point: a patrol is effective when it is planned, observant, safe, communicated and documented. The quality of the report matters as much as the route walked."
+          ]
+        },
+        {
+          "heading": "10. Questions, MCQ and Final Knowledge Check",
+          "paragraphs": [
+            "Q: What is the main purpose of a security patrol? A: To observe assigned areas, check security conditions, identify hazards and report concerns promptly.",
+            "Q: What should a guard do before leaving a fixed gate post? A: Obtain authorization and ensure approved relief or coverage is in place.",
+            "Q: Should a guard touch an unknown suspicious package to identify it? A: No. Keep clear, prevent unnecessary handling and follow the site emergency escalation plan.",
+            "Q: What makes a patrol report useful? A: Accurate time, exact location, observable facts, immediate risk, person notified, instruction received and follow-up status.",
+            "MCQ 1: A patrol should be conducted according to (A) personal preference (B) post orders and approved route (C) rumours (D) shortcuts. Answer: B.",
+            "MCQ 2: A fixed post must be left only after (A) a visitor asks (B) the guard feels like it (C) approved relief or authorization is arranged (D) the patrol is finished. Answer: C.",
+            "MCQ 3: A damaged boundary light should be (A) ignored (B) reported with its exact location (C) hidden (D) repaired without training. Answer: B.",
+            "MCQ 4: An unknown suspicious object is found. The guard should (A) open it (B) move it (C) keep clear and alert responders (D) photograph it closely. Answer: C.",
+            "MCQ 5: Patrol records must show (A) every checkpoint as complete (B) only successful observations (C) actual checks and missed points honestly (D) guessed times. Answer: C.",
+            "MCQ 6: Good observation is based on (A) stereotypes (B) rumours (C) observable facts and site context (D) personal dislike. Answer: C.",
+            "Final knowledge check: Prepare a short patrol plan for your assigned workplace. Identify the route and checkpoints, equipment required, hazards to watch for, communication method, emergency escalation contact and the details you will record if you find a defect. Explain what you would do if the fixed post has no relief, a checkpoint is unsafe or an unknown suspicious item is discovered."
+          ]
+        }
+      ],
+      "takeaways": [
+        "A patrol is a planned security activity, not casual walking.",
+        "Follow post orders, route instructions, checkpoint requirements and authorized patrol frequency.",
+        "Observe objectively, maintain personal safety and report hazards promptly.",
+        "Never leave a fixed post without approved relief or authorization.",
+        "Accurate patrol records must reflect what was actually checked and observed."
+      ],
+      "checklist": [
+        "I know my patrol route, checkpoints and reporting frequency.",
+        "I can check and prepare my equipment before patrol.",
+        "I can distinguish observable facts from assumptions.",
+        "I know how to respond safely to hazards and suspicious items.",
+        "I can complete a truthful patrol record and hand over unresolved issues."
+      ]
+    },
+
+
     2: {
       summary:'This lesson defines the daily responsibilities of a security guard, explains accountability at a post and clarifies how duties must be performed within approved authority.',
       sections:[
@@ -385,6 +499,123 @@ window.DLA_COURSES_DATA = window.DLA_COURSES_DATA || {};
             'निर्देश स्पष्ट न होने पर मुझे पता है किससे संपर्क करना है।',
             'मैं तथ्य और अनुमान में अंतर कर सकता हूँ।',
             'मैं अपने अधिकारों की सीमाएँ समझता हूँ।'
+          ]
+        }
+      };
+    }
+    if (num === 13) {
+      ch.translations = {
+        hi: {
+          "title": "सुरक्षा गश्त – सिद्धांत और तरीके",
+          "summary": "इस पाठ में सुरक्षा गार्ड को व्यवस्थित, उद्देश्यपूर्ण और सुरक्षित गश्त करना सिखाया गया है। इसमें गश्त की योजना, मार्ग अनुशासन, निरीक्षण, जोखिम पहचान, संचार, रिकॉर्ड और भारतीय कार्यस्थलों पर उचित रिपोर्टिंग शामिल है।",
+          "sections": [
+            {
+              "heading": "1. सीखने के उद्देश्य",
+              "paragraphs": [
+                "इस पाठ के बाद प्रशिक्षार्थी गश्त का उद्देश्य और रोकथाम, पहचान तथा समय पर प्रतिक्रिया में इसकी भूमिका समझ सकेगा।",
+                "पोस्ट आदेश, मार्ग निर्देश, समय-सारणी, उपकरण जाँच और जोखिम संबंधी जानकारी के आधार पर गश्त की तैयारी कर सकेगा।",
+                "व्यवस्थित निरीक्षण से असामान्य स्थिति, सुरक्षा कमजोरी, खतरे और घटनाओं की पहचान कर सकेगा।",
+                "गश्त सुरक्षित रूप से पूरी कर सकेगा, निष्कर्षों की सूचना दे सकेगा और अपने अधिकारों की सीमा में सही रिकॉर्ड बना सकेगा।"
+              ]
+            },
+            {
+              "heading": "2. सुरक्षा गश्त का अर्थ, उद्देश्य और सिद्धांत",
+              "paragraphs": [
+                "सुरक्षा गश्त का अर्थ है निर्धारित क्षेत्र में उद्देश्यपूर्ण तरीके से घूमकर स्थिति देखना, सुरक्षा व्यवस्था जाँचना, खतरे पहचानना और चिंताओं की सूचना देना। यह केवल इधर-उधर घूमना या किसी को पकड़ने की कोशिश करना नहीं है। अच्छी गश्त रोकथाम, सुरक्षा उपस्थिति, समय पर पहचान, भरोसा और शुरुआती रिपोर्टिंग में मदद करती है।",
+                "इसके मुख्य सिद्धांत हैं सतर्कता, नियमितता, क्षेत्र की जानकारी, सुरक्षा, निष्पक्षता, संचार और सही दस्तावेज़ीकरण। दिखाई देने वाली गश्त अनधिकृत गतिविधि को हतोत्साहित कर सकती है, लेकिन यह गारंटी नहीं देती कि घटना कभी नहीं होगी। परिचित क्षेत्र को हमेशा सुरक्षित मानकर लापरवाही न करें।",
+                "गश्त की जिम्मेदारी साइट के अनुसार बदलती है। सोसायटी में गेट, बाउंड्री, पार्किंग और साझा स्थानों की जाँच हो सकती है। अस्पताल में आपातकालीन रास्ते, प्रतिबंधित क्षेत्र और मरीजों की निजता महत्वपूर्ण हैं। औद्योगिक परिसर में बाउंड्री फेंसिंग, स्टोरेज क्षेत्र और अग्नि सुरक्षा बिंदु शामिल हो सकते हैं। लिखित पोस्ट आदेश और सुपरवाइजर के निर्देशों का पालन करें।"
+              ]
+            },
+            {
+              "heading": "3. गश्त की योजना और तैयारी",
+              "paragraphs": [
+                "पोस्ट छोड़ने से पहले निर्धारित क्षेत्र, मार्ग, चेकपॉइंट, गश्त की आवृत्ति, रिपोर्टिंग तरीका और प्रतिबंधित स्थान समझें। हैंडओवर नोट, लंबित खराबियाँ, हाल की घटनाएँ, मौसम और अस्थायी निर्देश देखें। बिना अनुमति नया मार्ग न बनाएँ और प्रतिबंधित क्षेत्र में प्रवेश न करें।",
+                "आवश्यक उपकरण जाँचें, जैसे चार्ज रेडियो, टॉर्च, अनुमति होने पर ड्यूटी फोन, चाबियाँ, एक्सेस कार्ड, स्वीकृत चेकलिस्ट और सुरक्षित जूते या PPE। साइट प्रक्रिया के अनुसार संचार उपकरण जाँचें। खराब टॉर्च, कम बैटरी या गायब चाबी की सूचना गश्त से पहले दें। ऐसी खराबी को छिपाकर गश्त जारी न रखें जो सुरक्षा को प्रभावित करती हो।",
+                "स्थायी पोस्ट छोड़ने से पहले रिलीफ की व्यवस्था करें या अनुमति लें। पुष्टि करें कि गेट या कंट्रोल पॉइंट कौन संभालेगा। टीम गश्त में जिम्मेदारियाँ, संचार संकेत और अलग हो जाने पर सुरक्षित प्रक्रिया तय करें। गश्त का समय और सुरक्षा दिनचर्या अनधिकृत लोगों को न बताएँ।"
+              ]
+            },
+            {
+              "heading": "4. निरीक्षण कौशल और किन बातों की जाँच करें",
+              "paragraphs": [
+                "बिना उद्देश्य इधर-उधर देखने के बजाय व्यवस्थित निरीक्षण करें। एक सरल क्रम अपनाएँ: स्थान, व्यक्ति, गतिविधि, भौतिक स्थिति और सामान्य स्थिति से बदलाव। जो दिखाई देता है उसकी तुलना साइट की सामान्य स्थिति और लिखित निर्देशों से करें। “पश्चिमी बाउंड्री की लाइट बंद है” जैसे तथ्य लिखें; बिना प्रमाण यह निष्कर्ष न निकालें कि “कोई चोरी की योजना बना रहा है।”",
+                "निर्धारित दरवाजे, ताले, गेट, बैरियर, बाड़, खिड़कियाँ, लाइट, अलार्म संकेतक, फायर एग्जिट, आपातकालीन रास्ते, एक्सेस कंट्रोल, स्टोरेज और क्षति के स्पष्ट संकेत जाँचें। पानी का रिसाव, धुआँ, असामान्य गंध, खुले तार, अवरुद्ध रास्ता या असुरक्षित सामान सुरक्षित दूरी से देखें।",
+                "लोगों और गतिविधियों को संदर्भ में देखें। प्रतिबंधित क्षेत्र में अनधिकृत व्यक्ति, बिना देखरेख का पैकेट, खुला छोड़ा गया सुरक्षित दरवाजा या एम्बुलेंस मार्ग में खड़ा वाहन सत्यापन की माँग कर सकता है। कपड़े, भाषा, जाति, धर्म, लिंग, दिव्यांगता या रूप के आधार पर किसी को संदिग्ध न मानें। व्यवहार, स्थान, अनुमति और दिखाई देने वाले तथ्यों पर ध्यान दें।",
+                "इंद्रियों का सावधानी से उपयोग करें, लेकिन अज्ञात या खतरनाक वस्तु को छुएँ, खोलें, सूँघें या चखें नहीं। बेहतर देखने के लिए स्वयं को खतरे में न डालें। सुरक्षित दूरी रखें और स्थान तथा दिखाई देने वाली जानकारी रिपोर्ट करें।"
+              ]
+            },
+            {
+              "heading": "5. गश्त के प्रकार और तरीके",
+              "paragraphs": [
+                "पैदल गश्त से गलियारों, सीढ़ियों, पार्किंग, बाउंड्री और साझा स्थानों का नजदीक से निरीक्षण किया जा सकता है। सुरक्षित गति से चलें, सतर्क रहें और ध्यान भटकाने वाली गतिविधियों से बचें। निर्धारित रास्ते का उपयोग करें। बिना अनुमति और आवश्यक सुरक्षा के असुरक्षित या कम हवादार जगह में न जाएँ।",
+                "वाहन गश्त बड़े परिसर या बाउंड्री क्षेत्र को कवर कर सकती है। यातायात नियम, गति सीमा, निर्धारित मार्ग और वाहन उपयोग के निर्देशों का पालन करें। चलते वाहन से ऐसा निरीक्षण न करें जिसके लिए सुरक्षित रूप से पास जाकर देखना जरूरी हो। केवल अनुमत स्थान पर वाहन रोकें और आपातकालीन रास्ता अवरुद्ध न करें।",
+                "चेकपॉइंट गश्त में निर्धारित स्थानों की पुष्टि करके स्वीकृत रजिस्टर, पेट्रोल टैग या इलेक्ट्रॉनिक प्रणाली में रिकॉर्ड करना होता है। रैंडम या बदला हुआ मार्ग तभी अपनाएँ जब साइट नीति इसकी अनुमति देती हो। इससे आवश्यक चेकपॉइंट छूटने या सुरक्षा कवरेज में अंतर नहीं आना चाहिए।",
+                "गश्त नियमित, किसी घटना पर आधारित, आपातकालीन या रिपोर्ट की गई खराबी पर केंद्रित हो सकती है। प्राथमिकता और आवृत्ति साइट के जोखिम के अनुसार सुपरवाइजर तय करता है। गश्त का शेड्यूल या चेकपॉइंट की जानकारी सार्वजनिक न करें।"
+              ]
+            },
+            {
+              "heading": "6. व्यक्तिगत सुरक्षा, उपकरण और आपातकालीन जागरूकता",
+              "paragraphs": [
+                "निकास, रोशनी, वाहन, सीढ़ियाँ, असमतल सतह, जानवर, मौसम और स्थानीय खतरों पर ध्यान रखें। आवश्यक PPE पहनें और कम रोशनी में टॉर्च सुरक्षित तरीके से इस्तेमाल करें। बिना आवश्यक प्रशिक्षण और अनुमति के बाड़ पर न चढ़ें, बंद जगह में न जाएँ, खुले विद्युत उपकरण के पास न जाएँ और गैस, रसायन या आग के खतरे की जाँच न करें।",
+                "धुआँ, आग, मेडिकल इमरजेंसी, हिंसा, विस्फोटक होने की आशंका या अज्ञात संदिग्ध पैकेट मिलने पर सामान्य गश्त रोकें और संबंधित आपातकालीन प्रक्रिया अपनाएँ। सुरक्षित स्थान पर जाएँ, कंट्रोल रूम या सुपरवाइजर को सूचना दें और प्रशिक्षित सहायता बुलाएँ। संदिग्ध वस्तु को न छुएँ और न हटाएँ।",
+                "जिस क्षेत्र में टीम गश्त या विशेष अनुमति जरूरी हो, वहाँ अकेले गश्त न करें। संभावित हिंसक व्यक्ति से अनावश्यक सामना न करें। सुरक्षित दूरी रखें, उचित हो तो शांत संवाद करें और सहायता बुलाएँ। संपत्ति से पहले आपकी और अन्य लोगों की सुरक्षा महत्वपूर्ण है।"
+              ]
+            },
+            {
+              "heading": "7. भारतीय सुरक्षा कार्यों के व्यावहारिक उदाहरण",
+              "paragraphs": [
+                "आवासीय सोसायटी: शाम की गश्त में गार्ड देखता है कि बेसमेंट का फायर डोर खुला रखा गया है और गलियारे की लाइट बंद है। वह सही स्थान दर्ज करता है, सुपरवाइजर को बताता है और साइट प्रक्रिया के अनुसार दोनों खराबियाँ ठीक कराने की सूचना देता है। वह दरवाजे को खुला रखने के लिए कोई वस्तु नहीं लगाता और बिजली की मरम्मत स्वयं नहीं करता।",
+                "अस्पताल: गलियारे की गश्त में ट्रॉली आपातकालीन रास्ता रोक रही है और एक आगंतुक प्रतिबंधित चिकित्सा क्षेत्र में जा रहा है। गार्ड संबंधित स्टाफ को तुरंत सूचित करता है, अस्पताल प्रक्रिया के अनुसार रास्ता साफ रखने में मदद करता है और मरीज की निजता बचाता है। मरीज की जानकारी अन्य आगंतुकों से साझा नहीं करता।",
+                "कारखाना: बाउंड्री गश्त में गार्ड टूटी फेंसिंग देखता है और पास के उपकरण क्षेत्र से अलार्म सुनता है। वह अकेले खतरनाक क्षेत्र में प्रवेश नहीं करता। स्थान की सूचना देता है, कंट्रोल रूम के निर्देश मानता है और निर्देशानुसार घटनास्थल सुरक्षित रखता है।",
+                "व्यावसायिक इमारत: बंद होने के बाद गार्ड को कार्यालय का दरवाजा खुला मिलता है। वह डेस्क या दस्तावेज़ों की तलाशी नहीं लेता। निर्धारित प्रक्रिया जाँचता है, सुपरवाइजर को बताता है और नीति के अनुसार अधिकृत प्रतिनिधि की प्रतीक्षा करता है।"
+              ]
+            },
+            {
+              "heading": "8. SOP: गश्त शुरू करना, करना और पूरा करना",
+              "paragraphs": [
+                "गश्त से पहले: ब्रीफिंग और हैंडओवर लें; मौजूदा पोस्ट आदेश पढ़ें; मार्ग, चेकपॉइंट और आवृत्ति की पुष्टि करें; उपकरण, PPE और संचार जाँचें; स्थायी पोस्ट के लिए रिलीफ तय करें; और आवश्यक हो तो गश्त शुरू करने का समय दर्ज करें।",
+                "गश्त के दौरान: स्वीकृत मार्ग अपनाएँ; सतर्क रहें और निजी फोन से बचें; व्यक्ति, गतिविधि और भौतिक स्थिति देखें; केवल निर्धारित सुरक्षा नियंत्रण जाँचें; खतरों से सुरक्षित दूरी रखें; और जरूरी चिंता की सूचना तुरंत दें।",
+                "खराबी या घटना मिलने पर: सही स्थान और समय नोट करें; केवल प्रत्यक्ष निरीक्षण लिखें; सुरक्षित स्थान से तत्काल खतरे का आकलन करें; कंट्रोल रूम या सुपरवाइजर को सूचित करें; उचित प्रशिक्षित सहायता माँगें; और निर्देशों का पालन करें। अधिकृत आपातकालीन कर्मी की स्वीकृत प्रक्रिया के निर्देश के बिना साक्ष्य या संदिग्ध वस्तु न छुएँ।",
+                "गश्त के बाद: पेट्रोल रजिस्टर या इलेक्ट्रॉनिक चेकपॉइंट रिकॉर्ड सही भरें; छूटे हुए चेकपॉइंट और कारण लिखें; खराबी, सूचना, निर्देश और आगे की कार्रवाई दर्ज करें; लंबित मामलों का हैंडओवर दें; और आवश्यकतानुसार चाबी व उपकरण लौटाएँ। जिस चेकपॉइंट पर गए ही नहीं, उसे पूरा हुआ दर्ज न करें।"
+              ]
+            },
+            {
+              "heading": "9. क्या करें, क्या न करें और केस स्टडी",
+              "paragraphs": [
+                "करें: पोस्ट आदेश मानें; उपकरण जाँचें; निर्धारित मार्ग अपनाएँ; सतर्क रहें; सही स्थान रिपोर्ट करें; संचार उपलब्ध रखें; निजता का सम्मान करें; और ईमानदार रिकॉर्ड बनाएँ। न करें: बिना रिलीफ स्थायी पोस्ट छोड़ें; गश्त का शेड्यूल बताएँ; चलते या वाहन चलाते समय फोन इस्तेमाल करें; प्रतिबंधित क्षेत्र में शॉर्टकट लें; अनावश्यक सामना करें; अज्ञात वस्तु छुएँ; या चेकपॉइंट रिकॉर्ड गलत भरें।",
+                "केस स्टडी: रात की गश्त में गार्ड देखता है कि साइड गेट पूरी तरह बंद नहीं है। आसपास कोई व्यक्ति दिखाई नहीं देता। गार्ड सुरक्षित स्थान पर रहता है, कंट्रोल रूम को सूचना देता है, साइट की गेट सुरक्षा प्रक्रिया मानता है और अधिकृत व्यक्ति से गेट सुरक्षित कराने को कहता है। वह समय, स्थान, देखी गई स्थिति, सूचना और अंतिम स्थिति दर्ज करता है। वह चोरी होने का अनुमान नहीं लगाता और बिना कवरेज तय किए बाकी क्षेत्र को लावारिस नहीं छोड़ता।",
+                "सीख: प्रभावी गश्त योजनाबद्ध, सतर्क, सुरक्षित, संचारयुक्त और दर्ज की गई होती है। रिपोर्ट की गुणवत्ता उतनी ही महत्वपूर्ण है जितना तय मार्ग पर चलना।"
+              ]
+            },
+            {
+              "heading": "10. प्रश्न, MCQ और अंतिम ज्ञान जाँच",
+              "paragraphs": [
+                "प्रश्न: सुरक्षा गश्त का मुख्य उद्देश्य क्या है? उत्तर: निर्धारित क्षेत्र का निरीक्षण करना, सुरक्षा स्थिति जाँचना, खतरे पहचानना और समय पर सूचना देना।",
+                "प्रश्न: स्थायी गेट पोस्ट छोड़ने से पहले गार्ड को क्या करना चाहिए? उत्तर: स्वीकृत रिलीफ या अनुमति की व्यवस्था सुनिश्चित करनी चाहिए।",
+                "प्रश्न: क्या अज्ञात संदिग्ध पैकेट को पहचानने के लिए छूना चाहिए? उत्तर: नहीं। दूरी रखें, अनावश्यक छेड़छाड़ रोकें और साइट की आपातकालीन प्रक्रिया अपनाएँ।",
+                "प्रश्न: उपयोगी गश्त रिपोर्ट में क्या होना चाहिए? उत्तर: सही समय, सटीक स्थान, प्रत्यक्ष तथ्य, तत्काल जोखिम, किसे सूचना दी, मिले निर्देश और आगे की स्थिति।",
+                "MCQ 1: गश्त किसके अनुसार होनी चाहिए? (A) निजी पसंद (B) पोस्ट आदेश और स्वीकृत मार्ग (C) अफवाह (D) शॉर्टकट। उत्तर: B.",
+                "MCQ 2: स्थायी पोस्ट कब छोड़ी जा सकती है? (A) आगंतुक कहे तो (B) मन होने पर (C) स्वीकृत रिलीफ या अनुमति के बाद (D) गश्त पूरी होने पर। उत्तर: C.",
+                "MCQ 3: बाउंड्री की खराब लाइट मिलने पर क्या करें? (A) अनदेखी (B) सही स्थान सहित रिपोर्ट (C) छिपाएँ (D) बिना प्रशिक्षण मरम्मत। उत्तर: B.",
+                "MCQ 4: अज्ञात संदिग्ध वस्तु मिलने पर क्या करें? (A) खोलें (B) हटाएँ (C) दूर रहें और संबंधित सहायता को सूचना दें (D) पास से फोटो लें। उत्तर: C.",
+                "MCQ 5: गश्त रिकॉर्ड में क्या होना चाहिए? (A) सभी चेकपॉइंट पूरे दिखाएँ (B) केवल अच्छी बातें (C) वास्तव में जाँचे गए और छूटे हुए बिंदुओं की सही जानकारी (D) अनुमानित समय। उत्तर: C.",
+                "MCQ 6: अच्छा निरीक्षण किस पर आधारित है? (A) रूढ़ धारणाएँ (B) अफवाह (C) प्रत्यक्ष तथ्य और साइट संदर्भ (D) निजी नापसंद। उत्तर: C.",
+                "अंतिम ज्ञान जाँच: अपने कार्यस्थल के लिए एक छोटी गश्त योजना बनाएँ। मार्ग और चेकपॉइंट, आवश्यक उपकरण, देखने योग्य खतरे, संचार तरीका, आपातकालीन संपर्क और खराबी मिलने पर दर्ज की जाने वाली जानकारी बताएँ। यह भी समझाएँ कि रिलीफ न मिलने, चेकपॉइंट असुरक्षित होने या संदिग्ध वस्तु मिलने पर आप क्या करेंगे।"
+              ]
+            }
+          ],
+          "takeaways": [
+            "गश्त एक योजनाबद्ध सुरक्षा गतिविधि है, केवल घूमना नहीं।",
+            "पोस्ट आदेश, मार्ग, चेकपॉइंट और स्वीकृत आवृत्ति का पालन करें।",
+            "तथ्यों के आधार पर निरीक्षण करें, व्यक्तिगत सुरक्षा बनाएँ और खतरे समय पर रिपोर्ट करें।",
+            "स्वीकृत रिलीफ या अनुमति के बिना स्थायी पोस्ट न छोड़ें।",
+            "गश्त रिकॉर्ड में वही लिखें जो वास्तव में जाँचा और देखा गया हो।"
+          ],
+          "checklist": [
+            "मुझे अपना गश्त मार्ग, चेकपॉइंट और रिपोर्टिंग समय पता है।",
+            "मैं गश्त से पहले उपकरण जाँच सकता हूँ।",
+            "मैं प्रत्यक्ष तथ्य और अनुमान में अंतर कर सकता हूँ।",
+            "मुझे खतरे और संदिग्ध वस्तु पर सुरक्षित प्रतिक्रिया पता है।",
+            "मैं सही गश्त रिकॉर्ड बना सकता हूँ और लंबित मुद्दों का हैंडओवर दे सकता हूँ।"
           ]
         }
       };

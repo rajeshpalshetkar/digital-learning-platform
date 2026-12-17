@@ -233,32 +233,14 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
                         }
 
                         override fun onAdFailedToLoad(error: LoadAdError) {
-                            val diagnostic =
-                                "AdMob test ad unavailable • code=${error.code} • ${error.message}"
                             Log.e(
                                 "DLA-AdMob",
                                 "Demo banner failed: code=${error.code}, domain=${error.domain}, message=${error.message}"
                             )
+                            // Collapse the ad slot completely; the content area expands
+                            // and the native bottom navigation remains at the bottom.
                             adViewContainer.removeAllViews()
-                            if (BuildConfig.DEBUG) {
-                                val statusView = TextView(this@MainActivity).apply {
-                                    text = diagnostic
-                                    textSize = 11f
-                                    gravity = android.view.Gravity.CENTER
-                                    setTextColor(ContextCompat.getColor(this@MainActivity, R.color.dla_text_secondary))
-                                    setPadding(12, 8, 12, 8)
-                                }
-                                adViewContainer.addView(
-                                    statusView,
-                                    FrameLayout.LayoutParams(
-                                        FrameLayout.LayoutParams.MATCH_PARENT,
-                                        FrameLayout.LayoutParams.MATCH_PARENT
-                                    )
-                                )
-                                adViewContainer.visibility = View.VISIBLE
-                            } else {
-                                adViewContainer.visibility = View.GONE
-                            }
+                            adViewContainer.visibility = View.GONE
                         }
                     }
                 }

@@ -161,8 +161,7 @@
       if (deferredInstallPrompt && !isStandalone) {
         topBarAction.innerHTML = `<button type="button" class="btn-primary-sm" id="header-install-btn">${icons('download')}<span>${escapeHtml(t('installApp'))}</span></button>`;
       } else {
-        const last = store.getState().lastLesson;
-        topBarAction.innerHTML = `<button type="button" class="btn-primary-sm" data-open-lesson="${escapeHtml(last.courseId)}:${last.chapterNum}">${escapeHtml(t('resumeBtn'))}</button>`;
+        topBarAction.innerHTML = `<button type="button" class="btn-primary-sm" data-nav="courses">Explore Training</button>`;
       }
     }
 

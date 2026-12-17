@@ -1070,6 +1070,21 @@
         </section>
 
         <section class="setting-group">
+          <h2 style="font-family:var(--font-display);font-weight:800;font-size:16px;margin:0 0 10px;">About & Legal</h2>
+          <div class="meta-line" style="margin-bottom:10px;">
+            <strong>Digital Learning Academy</strong> · Version 1.0
+          </div>
+          <p style="font-size:13px;color:var(--ink-muted);line-height:1.6;margin:0 0 12px;">
+            An educational initiative by Prasiddh Bharat. The app currently uses a guest profile and stores learning progress and preferences on this device. Account sign-in and account deletion are not available yet.
+          </p>
+          <div style="display:grid;gap:10px;">
+            <a href="./privacy-policy.html" style="color:var(--gold-deep);font-weight:700;">Privacy Policy</a>
+            <a href="./terms-and-conditions.html" style="color:var(--gold-deep);font-weight:700;">Terms & Conditions</a>
+            <span style="font-size:13px;color:var(--ink-muted);">About Developer: Prasiddh Bharat</span>
+          </div>
+        </section>
+
+        <section class="setting-group">
           <h2 style="font-family:var(--font-display);font-weight:800;font-size:16px;margin:0 0 8px;">Help & Contact</h2>
           <p style="font-size:13px;color:var(--ink-muted);margin:0 0 8px;">
             <strong>Digital Learning Academy</strong> is an educational initiative by <strong>Prasiddh Bharat</strong>.

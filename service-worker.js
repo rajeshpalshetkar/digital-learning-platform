@@ -51,7 +51,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Never cache private, auth, or API endpoints
-  if (/\\/(api|auth|user|private)\\b/i.test(url.pathname)) return;
+  if (/\/(api|auth|user|private)\b/i.test(url.pathname)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(

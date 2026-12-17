@@ -5,7 +5,7 @@ window.DLA_STORE = (function () {
     version: 1,
     guestProfile: {
       name: 'Learner',
-      goal: 'Master Google News & Technical SEO',
+      goal: 'Complete Security Training',
       syncStatus: 'local-guest'
     },
     preferences: {
@@ -15,12 +15,12 @@ window.DLA_STORE = (function () {
       readerFontSize: 17,
       autoCompleteOnScroll: false
     },
-    enrolledCourses: ['google-news-mastery'],
+    enrolledCourses: ['security-guard-training'],
     completedChapters: {
-      'google-news-mastery': []
+      'security-guard-training': []
     },
     completedAppendices: {
-      'google-news-mastery': []
+      'security-guard-training': []
     },
     bookmarks: {
       chapters: [],
@@ -28,7 +28,7 @@ window.DLA_STORE = (function () {
     },
     recentlyViewed: [],
     lastLesson: {
-      courseId: 'google-news-mastery',
+      courseId: 'security-guard-training',
       chapterNum: 1,
       updatedAt: null
     }
@@ -58,7 +58,19 @@ window.DLA_STORE = (function () {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return clone(DEFAULT_STATE);
-      return mergeDeep(DEFAULT_STATE, JSON.parse(raw));
+      const loaded = mergeDeep(DEFAULT_STATE, JSON.parse(raw));
+      const securityId = (id) => typeof id === 'string' && id.startsWith('security-');
+      loaded.enrolledCourses = (loaded.enrolledCourses || []).filter(securityId);
+      loaded.completedChapters = Object.fromEntries(Object.entries(loaded.completedChapters || {}).filter(([id]) => securityId(id)));
+      loaded.completedAppendices = Object.fromEntries(Object.entries(loaded.completedAppendices || {}).filter(([id]) => securityId(id)));
+      loaded.recentlyViewed = (loaded.recentlyViewed || []).filter((item) => securityId(item.courseId));
+      loaded.bookmarks.chapters = (loaded.bookmarks.chapters || []).filter((key) => securityId(key.split(':')[0]));
+      loaded.bookmarks.library = [];
+      if (!securityId(loaded.lastLesson && loaded.lastLesson.courseId)) {
+        loaded.lastLesson = clone(DEFAULT_STATE.lastLesson);
+      }
+      if (!loaded.enrolledCourses.length) loaded.enrolledCourses = ['security-guard-training'];
+      return loaded;
     } catch {
       return clone(DEFAULT_STATE);
     }

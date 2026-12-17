@@ -100,6 +100,16 @@
             </LinearLayout>
         </FrameLayout>
 
+        <FrameLayout
+            android:id="@+id/adViewContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@color/dla_white"
+            android:gravity="center"
+            android:minHeight="0dp"
+            android:visibility="gone" />
+
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/nativeBottomNavigation"
             android:layout_width="match_parent"

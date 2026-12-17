@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.webkit.WebView
 import android.widget.FrameLayout
@@ -20,7 +21,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.MobileAds
@@ -209,32 +212,48 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
      * The sample IDs are safe for development and must be replaced before production.
      */
     private fun initializeDemoAdMob() {
+        adViewContainer.visibility = View.GONE
+
         MobileAds.initialize(this) {
             runOnUiThread {
                 if (isFinishing || isDestroyed || bannerAdView != null) return@runOnUiThread
 
                 val density = resources.displayMetrics.density
                 val adWidthDp = (resources.displayMetrics.widthPixels / density).toInt()
+                val adaptiveAdSize =
+                    AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidthDp)
+
                 val adView = AdView(this).apply {
                     adUnitId = DEMO_BANNER_AD_UNIT_ID
-                    setAdSize(
-                        AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
-                            this@MainActivity,
-                            adWidthDp
-                        )
-                    )
+                    setAdSize(adaptiveAdSize)
+                    adListener = object : AdListener() {
+                        override fun onAdLoaded() {
+                            Log.d("DLA-AdMob", "Demo banner loaded: ${adaptiveAdSize}")
+                            adViewContainer.visibility = View.VISIBLE
+                        }
+
+                        override fun onAdFailedToLoad(error: LoadAdError) {
+                            Log.e(
+                                "DLA-AdMob",
+                                "Demo banner failed: code=${error.code}, domain=${error.domain}, message=${error.message}"
+                            )
+                            adViewContainer.visibility = View.GONE
+                        }
+                    }
                 }
 
                 bannerAdView = adView
                 adViewContainer.removeAllViews()
+                adViewContainer.layoutParams = adViewContainer.layoutParams.apply {
+                    height = adaptiveAdSize.getHeightInPixels(this@MainActivity)
+                }
                 adViewContainer.addView(
                     adView,
                     FrameLayout.LayoutParams(
                         FrameLayout.LayoutParams.MATCH_PARENT,
-                        FrameLayout.LayoutParams.WRAP_CONTENT
+                        adaptiveAdSize.getHeightInPixels(this)
                     )
                 )
-                adViewContainer.visibility = View.VISIBLE
                 adView.loadAd(AdRequest.Builder().build())
             }
         }

@@ -520,6 +520,14 @@
         </header>
 
         <article class="reader-article view-enter">
+          ${
+            item.translations
+              ? `<div class="reader-language-switch" role="group" aria-label="Lesson language" style="display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;">
+                  <button type="button" class="segmented-btn ${state.preferences.language === 'en' ? 'active' : ''}" data-set-lang="en" aria-pressed="${state.preferences.language === 'en'}">English</button>
+                  <button type="button" class="segmented-btn ${state.preferences.language === 'hi' ? 'active' : ''}" data-set-lang="hi" aria-pressed="${state.preferences.language === 'hi'}">हिन्दी</button>
+                </div>`
+              : '';
+          }
           <div class="meta-line">
             <strong>${isAppendix ? escapeHtml(item.code) : `${escapeHtml(item.partCode)} · Lesson ${String(item.num).padStart(2, '0')} / ${course.totalChapters || course.chapters.length}`}</strong>
             <span>·</span>

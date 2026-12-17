@@ -30,7 +30,9 @@ import com.google.android.material.snackbar.Snackbar
 
 class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
 
-    companion object {\n        private const val DEMO_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741"\n    }
+    companion object {
+        private const val DEMO_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741"
+    }
 
     private lateinit var rootContainer: CoordinatorLayout
     private lateinit var mainContentContainer: FrameLayout

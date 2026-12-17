@@ -251,8 +251,8 @@
               <div style="font-size:12px;color:var(--ink-muted);">${escapeHtml(t('courseLanguageHelp'))}</div>
             </div>
             <div class="segmented-group" role="group" aria-label="Course content language">
-              <button type="button" class="segmented-btn ${activeLessonLanguage === 'en' ? 'active' : ''}" data-lesson-lang="en" aria-pressed="${activeLessonLanguage === 'en'}">English</button>
-              <button type="button" class="segmented-btn ${activeLessonLanguage === 'hi' ? 'active' : ''}" data-lesson-lang="hi" aria-pressed="${activeLessonLanguage === 'hi'}">हिन्दी</button>
+              <button type="button" class="segmented-btn ${state.preferences.language === 'en' ? 'active' : ''}" data-set-lang="en" aria-pressed="${state.preferences.language === 'en'}">English</button>
+              <button type="button" class="segmented-btn ${state.preferences.language === 'hi' ? 'active' : ''}" data-set-lang="hi" aria-pressed="${state.preferences.language === 'hi'}">हिन्दी</button>
             </div>
           </div>
         </section>

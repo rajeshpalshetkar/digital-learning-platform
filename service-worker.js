@@ -8,6 +8,8 @@ const CORE_RELATIVE_ASSETS = [
   './assets/css/style.css',
   './assets/js/i18n.js',
   './assets/js/catalog-data.js',
+  './assets/js/security-curriculum.js',
+  './courses/security-guard-training/data/course-data.js',
   './assets/js/store.js',
   './assets/js/app.js',
   './assets/images/favicon.svg',

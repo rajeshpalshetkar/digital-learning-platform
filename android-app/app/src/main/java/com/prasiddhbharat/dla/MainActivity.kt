@@ -20,11 +20,19 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.MobileAds
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.snackbar.Snackbar
 
 class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
+
+    companion object {
+        private const val DEMO_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741"
+    }
 
     private lateinit var rootContainer: CoordinatorLayout
     private lateinit var mainContentContainer: FrameLayout
@@ -36,6 +44,8 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
     private lateinit var offlineMessage: TextView
     private lateinit var retryButton: MaterialButton
     private lateinit var nativeBottomNavigation: BottomNavigationView
+    private lateinit var adViewContainer: FrameLayout
+    private var bannerAdView: AdView? = null
 
     private lateinit var networkManager: NetworkManager
     private lateinit var downloadManager: DownloadManager
@@ -58,6 +68,7 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
         setContentView(R.layout.activity_main)
 
         bindViews()
+        initializeDemoAdMob()
         configureSystemBarsAndInsets()
         initializeManagers()
         configurePullToRefresh()
@@ -104,10 +115,12 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
     override fun onResume() {
         super.onResume()
         webViewManager.onResume()
+        bannerAdView?.resume()
         updateManager.onResume()
     }
 
     override fun onPause() {
+        bannerAdView?.pause()
         webViewManager.onPause()
         super.onPause()
     }
@@ -120,6 +133,8 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
     override fun onDestroy() {
         downloadManager.unregister(this)
         updateManager.cleanup()
+        bannerAdView?.destroy()
+        bannerAdView = null
         webViewManager.destroy()
         super.onDestroy()
     }
@@ -165,6 +180,7 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
         offlineMessage = findViewById(R.id.offlineMessage)
         retryButton = findViewById(R.id.retryButton)
         nativeBottomNavigation = findViewById(R.id.nativeBottomNavigation)
+        adViewContainer = findViewById(R.id.adViewContainer)
         nativeBottomNavigation.setOnItemSelectedListener { item ->
             val route = when (item.itemId) {
                 R.id.nav_home -> "home"
@@ -185,6 +201,42 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
 
         retryButton.setOnClickListener {
             retryLastFailedOrCurrentPage()
+        }
+    }
+
+    /**
+     * Loads Google's official anchored adaptive banner test ad.
+     * The sample IDs are safe for development and must be replaced before production.
+     */
+    private fun initializeDemoAdMob() {
+        MobileAds.initialize(this) {
+            runOnUiThread {
+                if (isFinishing || isDestroyed || bannerAdView != null) return@runOnUiThread
+
+                val density = resources.displayMetrics.density
+                val adWidthDp = (resources.displayMetrics.widthPixels / density).toInt()
+                val adView = AdView(this).apply {
+                    adUnitId = DEMO_BANNER_AD_UNIT_ID
+                    setAdSize(
+                        AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
+                            this@MainActivity,
+                            adWidthDp
+                        )
+                    )
+                }
+
+                bannerAdView = adView
+                adViewContainer.removeAllViews()
+                adViewContainer.addView(
+                    adView,
+                    FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT
+                    )
+                )
+                adViewContainer.visibility = View.VISIBLE
+                adView.loadAd(AdRequest.Builder().build())
+            }
         }
     }
 

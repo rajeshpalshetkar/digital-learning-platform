@@ -243,6 +243,18 @@
             <p style="font-size:13px;color:#cbd5e1;margin:0;">Practical knowledge for safer, more professional security operations.</p>
           </div>
         </section>
+        <section class="section-block" aria-label="Course content language">
+          <div class="surface-card" style="padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:800;font-size:14px;">${escapeHtml(t('courseLanguageLabel'))}</div>
+              <div style="font-size:12px;color:var(--ink-muted);">${escapeHtml(t('courseLanguageHelp'))}</div>
+            </div>
+            <div class="segmented-group" role="group" aria-label="Course content language">
+              <button type="button" class="segmented-btn ${state.preferences.language === 'en' ? 'active' : ''}" data-set-lang="en" aria-pressed="${state.preferences.language === 'en'}">English</button>
+              <button type="button" class="segmented-btn ${state.preferences.language === 'hi' ? 'active' : ''}" data-set-lang="hi" aria-pressed="${state.preferences.language === 'hi'}">हिन्दी</button>
+            </div>
+          </div>
+        </section>
         <section class="section-block">
           <div class="search-box">${icons('search')}
             <input type="search" id="home-search-input" class="search-input" value="${escapeHtml(searchQuery)}" placeholder="${escapeHtml(t('searchPlaceholder'))}" aria-label="${escapeHtml(t('searchPlaceholder'))}">

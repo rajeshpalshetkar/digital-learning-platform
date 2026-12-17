@@ -132,7 +132,6 @@
       { id: 'home', label: t('navHome'), icon: 'home' },
       { id: 'courses', label: t('navCourses'), icon: 'courses' },
       { id: 'my-learning', label: t('navMyLearning'), icon: 'learning' },
-      { id: 'library', label: t('navLibrary'), icon: 'library' },
       { id: 'profile', label: t('navProfile'), icon: 'profile' }
     ];
 
@@ -174,17 +173,7 @@
     const isAvailable = course.status === 'available';
     const progress = isAvailable ? getCourseProgress(course.id) : null;
     const glyph =
-      course.id === 'google-news-mastery'
-        ? 'GN'
-        : course.id === 'ai-mastery'
-        ? 'AI'
-        : course.id === 'web-development'
-        ? '&lt;/&gt;'
-        : course.id === 'digital-marketing'
-        ? '↗'
-        : course.id === 'security-training'
-        ? '✓'
-        : 'B';
+      course.category === 'security' ? '✓' : '•';
 
     return `
       <article class="course-card" tabindex="0" role="button" data-open-course="${escapeHtml(course.id)}">
@@ -223,230 +212,69 @@
 
   function renderHome() {
     const state = store.getState();
-    const gnews = coursesData['google-news-mastery'];
-    const last = state.lastLesson || { courseId: 'google-news-mastery', chapterNum: 1 };
-    const lastCh = gnews.chapters.find((c) => c.num === Number(last.chapterNum)) || gnews.chapters[0];
-    const progress = getCourseProgress('google-news-mastery');
-
+    const primary = catalog.courses.find((course) => course.id === 'security-guard-training') || catalog.courses[0];
+    const primaryData = coursesData[primary.id];
+    const last = state.lastLesson && state.lastLesson.courseId === primary.id ? state.lastLesson : { courseId: primary.id, chapterNum: 1 };
+    const lastCh = primaryData.chapters.find((ch) => ch.num === Number(last.chapterNum)) || primaryData.chapters[0];
+    const progress = getCourseProgress(primary.id);
     const query = searchQuery.trim().toLowerCase();
     let searchResultsHtml = '';
     if (query) {
-      const matchedCourses = catalog.courses.filter(
-        (c) =>
-          c.title.toLowerCase().includes(query) ||
-          c.description.toLowerCase().includes(query) ||
-          c.subtitle.toLowerCase().includes(query)
-      );
-      const matchedChapters = gnews.chapters
-        .filter(
-          (ch) =>
-            ch.title.toLowerCase().includes(query) ||
-            ch.partTitle.toLowerCase().includes(query) ||
-            ch.focus.toLowerCase().includes(query) ||
-            String(ch.num) === query
-        )
-        .slice(0, 8);
-      const matchedLibrary = catalog.library.filter(
-        (item) =>
-          item.title.toLowerCase().includes(query) ||
-          item.description.toLowerCase().includes(query)
-      );
-
+      const matchedCourses = catalog.courses.filter((c) => [c.title,c.description,c.subtitle].some((v) => String(v || '').toLowerCase().includes(query)));
+      const matchedLessons = Object.values(coursesData).filter((course) => course.category === 'security').flatMap((course) =>
+        course.chapters.filter((ch) => [ch.title,ch.partTitle,ch.focus].some((v) => String(v || '').toLowerCase().includes(query)) || String(ch.num) === query)
+          .map((ch) => ({courseId:course.id,courseTitle:course.title,chapter:ch}))
+      ).slice(0,10);
       searchResultsHtml = `
         <section class="section-block">
-          <div class="section-header">
-            <h2 class="section-title">Search Results</h2>
-            <span class="meta-line tabular-nums">${matchedCourses.length + matchedChapters.length + matchedLibrary.length} matches</span>
+          <div class="section-header"><h2 class="section-title">Security Training Search</h2><span class="meta-line">${matchedCourses.length + matchedLessons.length} matches</span></div>
+          <div class="surface-card">
+            ${matchedCourses.map((c) => `<button type="button" class="list-row" data-open-course="${escapeHtml(c.id)}"><span class="row-badge">${escapeHtml(c.number)}</span><span class="row-content"><span class="row-title">${escapeHtml(c.title)}</span><span class="meta-line">${escapeHtml(c.subtitle)}</span></span></button>`).join('')}
+            ${matchedLessons.map(({courseId,courseTitle,chapter}) => `<button type="button" class="list-row" data-open-lesson="${escapeHtml(courseId)}:${chapter.num}"><span class="row-badge">${String(chapter.num).padStart(2,'0')}</span><span class="row-content"><span class="row-title">${escapeHtml(chapter.title)}</span><span class="meta-line">${escapeHtml(courseTitle)} · ${escapeHtml(chapter.partTitle)}</span></span></button>`).join('')}
+            ${matchedCourses.length + matchedLessons.length ? '' : `<p style="padding:18px;color:var(--ink-muted)">${escapeHtml(t('noResults'))}</p>`}
           </div>
-          ${
-            matchedCourses.length + matchedChapters.length + matchedLibrary.length === 0
-              ? `<div class="surface-card" style="padding:20px;color:var(--ink-muted)">${escapeHtml(t('noResults'))}</div>`
-              : `<div class="surface-card">
-                  ${matchedCourses
-                    .map(
-                      (c) => `<button type="button" class="list-row" data-open-course="${escapeHtml(c.id)}">
-                        <span class="row-badge">${escapeHtml(c.number)}</span>
-                        <span class="row-content">
-                          <span class="row-title">${escapeHtml(c.title)}</span>
-                          <span class="meta-line">Course · ${escapeHtml(c.subtitle)}</span>
-                        </span>
-                      </button>`
-                    )
-                    .join('')}
-                  ${matchedChapters
-                    .map(
-                      (ch) => `<button type="button" class="list-row" data-open-lesson="google-news-mastery:${ch.num}">
-                        <span class="row-badge tabular-nums">${String(ch.num).padStart(2, '0')}</span>
-                        <span class="row-content">
-                          <span class="row-title">${escapeHtml(ch.title)}</span>
-                          <span class="meta-line">Google News Mastery · ${escapeHtml(ch.partTitle)}</span>
-                        </span>
-                      </button>`
-                    )
-                    .join('')}
-                  ${matchedLibrary
-                    .map(
-                      (item) => `<button type="button" class="list-row" data-open-library="${escapeHtml(item.id)}">
-                        <span class="row-badge">LIB</span>
-                        <span class="row-content">
-                          <span class="row-title">${escapeHtml(item.title)}</span>
-                          <span class="meta-line">${escapeHtml(item.typeLabel)} · ${escapeHtml(item.access === 'free' ? t('freeLabel') : t('premiumLabel'))}</span>
-                        </span>
-                      </button>`
-                    )
-                    .join('')}
-                </div>`
-          }
-        </section>
-      `;
+        </section>`;
     }
-
-    const filteredCourses =
-      homeCategory === 'all'
-        ? catalog.courses
-        : catalog.courses.filter((c) => c.category === homeCategory);
-
-    const recentChapters = [gnews.chapters[0], gnews.chapters[13], gnews.chapters[27], gnews.chapters[34], gnews.chapters[68]];
-    const previewLibrary = catalog.library.slice(0, 3);
-
+    const filteredCourses = homeCategory === 'all' ? catalog.courses : catalog.courses.filter((c) => c.category === homeCategory);
+    const recentChapters = primaryData.chapters.slice(0,6);
     return `
       <div class="view-enter">
         <section class="hero-dashboard">
-          <div>
-            <div class="hero-kicker">${escapeHtml(t('welcomeTag'))}</div>
-            <h1 class="hero-title">${escapeHtml(t('welcomeHeadline'))}</h1>
-            <p class="hero-subtitle">Welcome back, <strong>${escapeHtml(state.guestProfile.name)}</strong>. ${escapeHtml(t('welcomeSub'))}</p>
+          <div><div class="hero-kicker">SECURITY TRAINING ACADEMY · PRASIDDH BHARAT</div>
+            <h1 class="hero-title">Professional Security Training</h1>
+            <p class="hero-subtitle">Practical skills for security guards, supervisors and site operations teams.</p>
           </div>
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <div class="surface-card" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);padding:16px;color:#fff;">
-              <div class="meta-line" style="color:#d5ad68;"><strong>PRIORITY HANDBOOK</strong> · 11 PARTS · 90 CHAPTERS</div>
-              <div style="font-family:var(--font-display);font-weight:800;font-size:18px;margin:6px 0;">Google News Mastery</div>
-              <div style="font-size:13px;color:#cbd5e1;margin-bottom:12px;">${escapeHtml(gnews.subtitle)} · ${progress.completed}/${progress.total} ${escapeHtml(t('completedLabel'))}</div>
-              <button type="button" class="btn-gold" style="width:100%;" data-open-course="google-news-mastery">
-                ${progress.completed > 0 ? escapeHtml(t('continueLearning')) : escapeHtml(t('startLearningBtn'))} →
-              </button>
-            </div>
+          <div class="surface-card" style="padding:18px;max-width:360px;">
+            <div class="meta-line"><strong>FEATURED COURSE</strong> · ${primary.totalParts} PARTS · ${primary.totalChapters} LESSONS</div>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:19px;margin:8px 0;">${escapeHtml(primary.title)}</h2>
+            <p class="section-desc">${progress.completed}/${progress.total} lessons completed</p>
+            <div class="progress-track"><div class="progress-fill" style="width:${progress.percent}%"></div></div>
+            <button type="button" class="btn-primary-sm" style="margin-top:12px;width:100%;" data-open-course="${escapeHtml(primary.id)}">${escapeHtml(t('startLearningBtn'))} →</button>
           </div>
         </section>
-
         <section class="section-block">
-          <div class="search-box">
-            ${icons('search')}
-            <input type="search" id="home-search-input" class="search-input" value="${escapeHtml(searchQuery)}" placeholder="${escapeHtml(t('searchPlaceholder'))}" aria-label="${escapeHtml(t('searchPlaceholder'))}">
-            ${searchQuery ? `<button type="button" class="search-clear" id="clear-search-btn" aria-label="Clear search">${icons('close')}</button>` : ''}
-          </div>
+          <div class="search-box">${icons('search')}<input type="search" id="home-search-input" class="search-input" value="${escapeHtml(searchQuery)}" placeholder="Search security courses and lessons..." aria-label="Search security courses and lessons">${searchQuery ? `<button type="button" class="search-clear" id="clear-search-btn" aria-label="Clear search">${icons('close')}</button>` : ''}</div>
         </section>
-
         ${searchResultsHtml}
-
         <section class="continue-card">
-          <div class="continue-top">
-            <div>
-              <div class="meta-line"><strong>${escapeHtml(t('continueLearning'))}</strong> · Google News Mastery</div>
-              <h2 style="font-family:var(--font-display);font-weight:800;font-size:17px;margin:6px 0 4px;">
-                ${String(lastCh.num).padStart(2, '0')}. ${escapeHtml(lastCh.title)}
-              </h2>
-              <div class="meta-line">${escapeHtml(lastCh.partCode)} · ${escapeHtml(lastCh.partTitle)} · ${lastCh.minutes} min read</div>
-            </div>
-            <span class="meta-line tabular-nums"><strong>${progress.percent}%</strong></span>
-          </div>
+          <div class="continue-top"><div><div class="meta-line"><strong>${escapeHtml(t('continueLearning'))}</strong> · ${escapeHtml(primary.title)}</div>
+            <h2 style="font-family:var(--font-display);font-weight:800;font-size:17px;margin:6px 0 4px;">${String(lastCh.num).padStart(2,'0')}. ${escapeHtml(lastCh.title)}</h2>
+            <div class="meta-line">${escapeHtml(lastCh.partCode)} · ${escapeHtml(lastCh.partTitle)} · ${lastCh.minutes} min</div></div><span class="meta-line"><strong>${progress.percent}%</strong></span></div>
           <div class="progress-track"><div class="progress-fill" style="width:${progress.percent}%"></div></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn-primary-sm" data-open-lesson="google-news-mastery:${lastCh.num}">${escapeHtml(t('resumeBtn'))} →</button>
-            <button type="button" class="btn-outline" data-open-course="google-news-mastery">All 90 Chapters</button>
-          </div>
+          <button type="button" class="btn-primary-sm" data-open-lesson="${escapeHtml(primary.id)}:${lastCh.num}">${escapeHtml(t('resumeBtn'))} →</button>
         </section>
-
         <section class="section-block">
-          <div class="section-header">
-            <div>
-              <h2 class="section-title">${escapeHtml(t('categoriesTitle'))}</h2>
-            </div>
-            <button type="button" class="text-action-btn" data-nav="courses">${escapeHtml(t('exploreAll'))} →</button>
+          <div class="section-header"><div><h2 class="section-title">Security Training Courses</h2><p class="section-desc">Six structured programmes · 28 parts · 168 lessons</p></div></div>
+          <div class="filter-bar" role="tablist" aria-label="Security training categories">
+            ${catalog.categories.map((cat) => `<button type="button" class="filter-btn ${homeCategory === cat.id ? 'active' : ''}" data-home-cat="${escapeHtml(cat.id)}">${escapeHtml(getCategoryLabel(cat))}</button>`).join('')}
           </div>
-          <div class="filter-bar" role="tablist" aria-label="${escapeHtml(t('categoriesTitle'))}">
-            ${catalog.categories
-              .map(
-                (cat) => `<button type="button" class="filter-btn ${homeCategory === cat.id ? 'active' : ''}" data-home-cat="${escapeHtml(cat.id)}">${escapeHtml(getCategoryLabel(cat))}</button>`
-              )
-              .join('')}
-          </div>
-          <div class="section-header" style="margin-top:6px;">
-            <div>
-              <h3 class="section-title">${homeCategory === 'all' ? escapeHtml(t('featuredCourses')) + ' & ' + escapeHtml(t('recommendedCourses')) : escapeHtml(getCategoryLabel(catalog.categories.find((c) => c.id === homeCategory)))}</h3>
-            </div>
-          </div>
-          <div class="card-grid">
-            ${filteredCourses.map(renderCourseCard).join('')}
-          </div>
+          <div class="card-grid">${filteredCourses.map(renderCourseCard).join('')}</div>
         </section>
-
         <section class="section-block">
-          <div class="section-header">
-            <div>
-              <h2 class="section-title">${escapeHtml(t('recentLessons'))}</h2>
-              <p class="section-desc">Jump straight into distraction-free reading</p>
-            </div>
-            <button type="button" class="text-action-btn" data-open-course="google-news-mastery">${escapeHtml(t('exploreAll'))} →</button>
-          </div>
-          <div class="surface-card">
-            ${recentChapters
-              .map((ch) => {
-                const done = store.isChapterCompleted('google-news-mastery', ch.num);
-                return `
-                  <button type="button" class="list-row" data-open-lesson="google-news-mastery:${ch.num}">
-                    <span class="row-badge tabular-nums ${done ? 'done' : ''}">${done ? icons('check') : String(ch.num).padStart(2, '0')}</span>
-                    <span class="row-content">
-                      <span class="row-title">${escapeHtml(ch.title)}</span>
-                      <span class="meta-line">${escapeHtml(ch.partCode)} · ${escapeHtml(ch.partTitle)} · ${ch.minutes} min</span>
-                    </span>
-                  </button>
-                `;
-              })
-              .join('')}
-          </div>
+          <div class="section-header"><h2 class="section-title">Recently Added Security Lessons</h2><button type="button" class="text-action-btn" data-open-course="${escapeHtml(primary.id)}">${escapeHtml(t('exploreAll'))} →</button></div>
+          <div class="surface-card">${recentChapters.map((ch) => `<button type="button" class="list-row" data-open-lesson="${escapeHtml(primary.id)}:${ch.num}"><span class="row-badge">${String(ch.num).padStart(2,'0')}</span><span class="row-content"><span class="row-title">${escapeHtml(ch.title)}</span><span class="meta-line">${escapeHtml(ch.partTitle)}</span></span></button>`).join('')}</div>
         </section>
-
-        <section class="section-block">
-          <div class="section-header">
-            <div>
-              <h2 class="section-title">${escapeHtml(t('libraryPreviewTitle'))}</h2>
-            </div>
-            <button type="button" class="text-action-btn" data-nav="library">${escapeHtml(t('exploreAll'))} →</button>
-          </div>
-          <div class="surface-card">
-            ${previewLibrary
-              .map(
-                (item) => `<button type="button" class="list-row" data-open-library="${escapeHtml(item.id)}">
-                  <span class="row-badge">${item.type === 'audio' ? icons('play') : 'DOC'}</span>
-                  <span class="row-content">
-                    <span class="row-title">${escapeHtml(item.title)}</span>
-                    <span class="meta-line"><strong>${escapeHtml(item.access === 'free' ? t('freeLabel') : t('premiumLabel'))}</strong> · ${escapeHtml(item.typeLabel)} · ${escapeHtml(item.meta)}</span>
-                  </span>
-                </button>`
-              )
-              .join('')}
-          </div>
-        </section>
-
-        <section class="section-block">
-          <div class="section-header">
-            <h2 class="section-title">${escapeHtml(t('announcementsTitle'))}</h2>
-          </div>
-          <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));">
-            ${catalog.announcements
-              .map(
-                (ann) => `<article class="surface-card" style="padding:18px;">
-                  <div class="meta-line"><strong>${escapeHtml(ann.date)}</strong></div>
-                  <h3 style="font-family:var(--font-display);font-weight:800;font-size:16px;margin:8px 0 6px;">${escapeHtml(ann.title)}</h3>
-                  <p style="font-size:13px;color:var(--ink-muted);margin:0;">${escapeHtml(ann.body)}</p>
-                </article>`
-              )
-              .join('')}
-          </div>
-        </section>
-      </div>
-    `;
+      </div>`;
   }
 
   function renderCourses() {
@@ -754,135 +582,24 @@
 
   function renderMyLearning() {
     const state = store.getState();
-    const gnews = coursesData['google-news-mastery'];
-    const progress = getCourseProgress('google-news-mastery');
-    const completedList = state.completedChapters['google-news-mastery'] || [];
-    const last = state.lastLesson || { courseId: 'google-news-mastery', chapterNum: 1 };
-    const lastCh = gnews.chapters.find((c) => c.num === Number(last.chapterNum)) || gnews.chapters[0];
-    const totalBookmarks = state.bookmarks.chapters.length + state.bookmarks.library.length;
-
+    const validCourses = catalog.courses.filter((course) => coursesData[course.id]);
+    const recent = (state.recentlyViewed || []).filter((item) => coursesData[item.courseId] && item.courseId.startsWith('security-'));
+    const completed = validCourses.reduce((sum, course) => sum + ((state.completedChapters[course.id] || []).length), 0);
+    const total = validCourses.reduce((sum, course) => sum + (course.totalChapters || 0), 0);
     return `
       <div class="view-enter">
-        <div class="section-header">
-          <div>
-            <h1 class="section-title" style="font-size:clamp(22px,3.2vw,28px);">${escapeHtml(t('myLearningTitle'))}</h1>
-            <p class="section-desc">${escapeHtml(t('myLearningSub'))}</p>
-          </div>
-        </div>
-
+        <div class="section-header"><div><h1 class="section-title">${escapeHtml(t('myLearningTitle'))}</h1><p class="section-desc">Track your Security Training Academy progress.</p></div></div>
         <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-value">${state.enrolledCourses.length}</div>
-            <div class="stat-label">${escapeHtml(t('enrolledCoursesLabel'))}</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">${completedList.length}/90</div>
-            <div class="stat-label">${escapeHtml(t('completedLabel'))}</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">${totalBookmarks}</div>
-            <div class="stat-label">${escapeHtml(t('bookmarksLabel'))}</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">${state.recentlyViewed.length}</div>
-            <div class="stat-label">${escapeHtml(t('recentlyViewedLabel'))}</div>
-          </div>
+          <div class="stat-card"><div class="stat-value">${state.enrolledCourses.filter((id) => id.startsWith('security-')).length}</div><div class="stat-label">Enrolled Security Courses</div></div>
+          <div class="stat-card"><div class="stat-value">${completed}/${total}</div><div class="stat-label">${escapeHtml(t('completedLabel'))} Lessons</div></div>
+          <div class="stat-card"><div class="stat-value">${state.bookmarks.chapters.filter((key) => key.startsWith('security-')).length}</div><div class="stat-label">${escapeHtml(t('bookmarksLabel'))}</div></div>
+          <div class="stat-card"><div class="stat-value">${recent.length}</div><div class="stat-label">${escapeHtml(t('recentlyViewedLabel'))}</div></div>
         </div>
-
-        <section class="continue-card">
-          <div class="continue-top">
-            <div>
-              <div class="meta-line"><strong>${escapeHtml(t('continueLearning'))}</strong> · ${progress.percent}% complete</div>
-              <h2 style="font-family:var(--font-display);font-weight:800;font-size:17px;margin:6px 0;">
-                Google News Mastery — Ch. ${String(lastCh.num).padStart(2, '0')}: ${escapeHtml(lastCh.title)}
-              </h2>
-            </div>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${progress.percent}%"></div></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn-primary-sm" data-open-lesson="google-news-mastery:${lastCh.num}">${escapeHtml(t('resumeBtn'))} →</button>
-            <button type="button" class="btn-outline" data-open-course="google-news-mastery">Open Syllabus</button>
-          </div>
+        <section class="section-block"><div class="section-header"><h2 class="section-title">Your Security Courses</h2></div><div class="card-grid">${validCourses.map(renderCourseCard).join('')}</div></section>
+        <section class="section-block"><div class="section-header"><h2 class="section-title">${escapeHtml(t('recentlyViewedLabel'))}</h2></div>
+          ${recent.length ? `<div class="surface-card">${recent.map((item) => `<button type="button" class="list-row" data-open-lesson="${escapeHtml(item.courseId)}:${item.chapterNum}"><span class="row-badge">${String(item.chapterNum).padStart(2,'0')}</span><span class="row-content"><span class="row-title">${escapeHtml(item.title)}</span><span class="meta-line">${escapeHtml(coursesData[item.courseId].title)}</span></span></button>`).join('')}</div>` : `<div class="surface-card" style="padding:18px;color:var(--ink-muted)">${escapeHtml(t('emptyMyLearning'))}</div>`}
         </section>
-
-        <section class="section-block">
-          <div class="section-header">
-            <h2 class="section-title">${escapeHtml(t('recentlyViewedLabel'))}</h2>
-          </div>
-          ${
-            state.recentlyViewed.length === 0
-              ? `<div class="surface-card" style="padding:18px;color:var(--ink-muted);">${escapeHtml(t('emptyMyLearning'))}</div>`
-              : `<div class="surface-card">
-                  ${state.recentlyViewed
-                    .map(
-                      (item) => `<button type="button" class="list-row" data-open-lesson="${escapeHtml(item.courseId)}:${item.chapterNum}">
-                        <span class="row-badge tabular-nums">${String(item.chapterNum).padStart(2, '0')}</span>
-                        <span class="row-content">
-                          <span class="row-title wrap">${escapeHtml(item.title)}</span>
-                          <span class="meta-line">Google News Mastery · Viewed recently</span>
-                        </span>
-                      </button>`
-                    )
-                    .join('')}
-                </div>`
-          }
-        </section>
-
-        <section class="section-block">
-          <div class="section-header">
-            <h2 class="section-title">${escapeHtml(t('bookmarksLabel'))}</h2>
-          </div>
-          ${
-            totalBookmarks === 0
-              ? `<div class="surface-card" style="padding:18px;color:var(--ink-muted);">${escapeHtml(t('emptyBookmarks'))}</div>`
-              : `<div class="surface-card">
-                  ${state.bookmarks.chapters
-                    .map((key) => {
-                      const [cId, chNum] = key.split(':');
-                      const ch = gnews.chapters.find((c) => c.num === Number(chNum));
-                      if (!ch) return '';
-                      return `<div class="chapter-row">
-                        <button type="button" class="chapter-open-btn" data-open-lesson="${escapeHtml(cId)}:${ch.num}">
-                          <span class="row-badge tabular-nums">${String(ch.num).padStart(2, '0')}</span>
-                          <span class="row-content">
-                            <span class="row-title wrap">${escapeHtml(ch.title)}</span>
-                            <span class="meta-line">Chapter Bookmark · ${escapeHtml(ch.partTitle)}</span>
-                          </span>
-                        </button>
-                        <button type="button" class="icon-btn" data-toggle-ch-bookmark="${escapeHtml(cId)}:${ch.num}" aria-label="Remove bookmark" style="color:var(--gold-deep);">${icons('bookmarkFill')}</button>
-                      </div>`;
-                    })
-                    .join('')}
-                  ${state.bookmarks.library
-                    .map((id) => {
-                      const item = catalog.library.find((x) => x.id === id);
-                      if (!item) return '';
-                      return `<div class="chapter-row">
-                        <button type="button" class="chapter-open-btn" data-open-library="${escapeHtml(item.id)}">
-                          <span class="row-badge">LIB</span>
-                          <span class="row-content">
-                            <span class="row-title wrap">${escapeHtml(item.title)}</span>
-                            <span class="meta-line">${escapeHtml(item.typeLabel)} · ${escapeHtml(item.access === 'free' ? t('freeLabel') : t('premiumLabel'))}</span>
-                          </span>
-                        </button>
-                        <button type="button" class="icon-btn" data-toggle-lib-bookmark="${escapeHtml(item.id)}" aria-label="Remove library bookmark" style="color:var(--gold-deep);">${icons('bookmarkFill')}</button>
-                      </div>`;
-                    })
-                    .join('')}
-                </div>`
-          }
-        </section>
-
-        <section class="section-block">
-          <div class="surface-card" style="padding:16px;">
-            <div class="meta-line"><strong>Guest Local Storage</strong> · Sync Architecture Ready</div>
-            <p style="font-size:13px;color:var(--ink-muted);margin:6px 0 0;">
-              Your progress and bookmarks are saved locally on this device. Account sign-in and cloud sync will connect directly to this progress store in an upcoming release.
-            </p>
-          </div>
-        </section>
-      </div>
-    `;
+      </div>`;
   }
 
   function renderLibrary() {

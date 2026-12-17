@@ -1,4 +1,4 @@
-const CACHE_NAME = 'security-training-academy-v5';
+const CACHE_NAME = 'security-training-academy-v6';
 
 const CORE_RELATIVE_ASSETS = [
   './',
@@ -8,16 +8,14 @@ const CORE_RELATIVE_ASSETS = [
   './assets/css/style.css',
   './assets/js/i18n.js',
   './assets/js/catalog-data.js',
+  './courses/security-training/professional-security-guard/data/course-data.js',
   './assets/js/store.js',
   './assets/js/app.js',
   './assets/images/favicon.svg',
   './assets/images/icon-192.png',
   './assets/images/icon-512.png',
   './assets/images/icon-maskable-512.png',
-  './assets/images/apple-touch-icon.png',
-  './courses/google-news-mastery/',
-  './courses/google-news-mastery/index.html',
-  './courses/google-news-mastery/data/course-data.js'
+  './assets/images/apple-touch-icon.png'
 ];
 
 function scopeUrl(relPath) {
@@ -53,7 +51,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Never cache private, auth, or API endpoints
-  if (/\/(api|auth|user|private)\b/i.test(url.pathname)) return;
+  if (/\\/(api|auth|user|private)\\b/i.test(url.pathname)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(

@@ -213,16 +213,16 @@ window.DLA_COURSES_DATA = window.DLA_COURSES_DATA || {};
       num, id:'lesson-' + String(num).padStart(2,'0'),
       partId:part.id, partCode:part.code, partTitle:part.title,
       title:lesson[0], minutes:num === 1 ? 18 : 12, focus:lesson[1],
-      summary:num === 1 ? lessonOne.summary : 'This lesson covers ' + lesson[1].toLowerCase() + ' in practical Indian security operations. Detailed training content is being prepared in the approved lesson format.',
-      sections:num === 1 ? lessonOne.sections : [
+      summary:num === 1 ? lessonOne.summary : (developedLessons[num] ? developedLessons[num].summary : 'This lesson covers ' + lesson[1].toLowerCase() + ' in practical Indian security operations. Detailed training content is being prepared in the approved lesson format.'),
+      sections:num === 1 ? lessonOne.sections : (developedLessons[num] ? developedLessons[num].sections : [
         {heading:'Learning Objectives',paragraphs:['Understand the purpose, responsibilities and safe working practices related to ' + lesson[0] + '.','Apply the site-approved procedure, communicate clearly and recognize when a matter must be escalated to a supervisor or emergency responder.']},
         {heading:'Core Training Content',paragraphs:['The key operational focus is ' + lesson[1] + '. Follow the written site instructions and apply the same standard consistently to all persons. Verify facts before taking action, protect privacy and avoid assumptions.','Maintain personal safety and the safety of others. Do not take risks beyond your training, do not use unauthorized force and do not leave an assigned post without relief or authorization. Record relevant events promptly and accurately.']},
         {heading:'Practical Application in India',paragraphs:['At a residential, hospital, office or industrial site, use the approved register, pass, communication channel and escalation chain relevant to the post. If information is missing or contradictory, pause the process safely and contact the authorized supervisor.']},
         {heading:'SOP, Do’s and Don’ts',paragraphs:['SOP: receive instructions; check the assigned equipment; follow the site procedure; communicate exceptions to the supervisor; document actions and hand over pending matters.','Do: remain calm, respectful, alert and factual. Don’t: improvise authority, discriminate, disclose confidential information, falsify records or act beyond your training.']},
         {heading:'Knowledge Check',paragraphs:['Explain the main risks connected with ' + lesson[1] + '. State the correct first action, who must be informed and what information should be recorded.']}
-      ],
-      takeaways:num === 1 ? lessonOne.takeaways : ['Follow the approved site procedure for ' + lesson[1] + '.','Protect people, property, privacy and your own safety.','Escalate exceptions promptly and keep factual records.'],
-      checklist:num === 1 ? lessonOne.checklist : ['I can explain the purpose of this lesson.','I know the site procedure and escalation contact.','I can identify unsafe or unauthorized actions.','I can record and hand over relevant information.']
+      ]),
+      takeaways:num === 1 ? lessonOne.takeaways : (developedLessons[num] ? developedLessons[num].takeaways : ['Follow the approved site procedure for ' + lesson[1] + '.','Protect people, property, privacy and your own safety.','Escalate exceptions promptly and keep factual records.']),
+      checklist:num === 1 ? lessonOne.checklist : (developedLessons[num] ? developedLessons[num].checklist : ['I can explain the purpose of this lesson.','I know the site procedure and escalation contact.','I can identify unsafe or unauthorized actions.','I can record and hand over relevant information.'])
     };
     chapters.push(ch);
   }));

@@ -20,6 +20,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.snackbar.Snackbar
 
@@ -34,6 +35,7 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
     private lateinit var offlineTitle: TextView
     private lateinit var offlineMessage: TextView
     private lateinit var retryButton: MaterialButton
+    private lateinit var nativeBottomNavigation: BottomNavigationView
 
     private lateinit var networkManager: NetworkManager
     private lateinit var downloadManager: DownloadManager
@@ -134,6 +136,8 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
         if (!hasActiveError) {
             hideErrorOverlay()
         }
+        hideWebBottomNavigation()
+        syncNativeBottomNavigation()
     }
 
     override fun onPageLoadError(failingUrl: String?, isNetworkOffline: Boolean) {
@@ -160,6 +164,24 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
         offlineTitle = findViewById(R.id.offlineTitle)
         offlineMessage = findViewById(R.id.offlineMessage)
         retryButton = findViewById(R.id.retryButton)
+        nativeBottomNavigation = findViewById(R.id.nativeBottomNavigation)
+        nativeBottomNavigation.setOnItemSelectedListener { item ->
+            val route = when (item.itemId) {
+                R.id.nav_home -> "home"
+                R.id.nav_courses -> "courses"
+                R.id.nav_learning -> "my-learning"
+                R.id.nav_library -> "library"
+                R.id.nav_profile -> "profile"
+                else -> return@setOnItemSelectedListener false
+            }
+            if (networkManager.isOnline()) {
+                hideErrorOverlay()
+                webViewManager.loadUrl(AppConfig.BASE_URL + "#" + route)
+            } else {
+                showErrorOverlay(isOffline = true, failingUrl = webView.url ?: currentStartUrl)
+            }
+            true
+        }
 
         retryButton.setOnClickListener {
             retryLastFailedOrCurrentPage()
@@ -175,7 +197,7 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
             val systemAndImeInsets = windowInsets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
             )
-            mainContentContainer.setPadding(
+            rootContainer.setPadding(
                 systemAndImeInsets.left,
                 systemAndImeInsets.top,
                 systemAndImeInsets.right,
@@ -292,6 +314,24 @@ class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
         hasActiveError = false
         lastFailedUrl = null
         offlineOverlay.visibility = View.GONE
+    }
+
+    private fun hideWebBottomNavigation() {
+        webView.evaluateJavascript(
+            "(function(){var n=document.getElementById('bottom-nav');if(n)n.style.display='none';var d=document.querySelector('.desktop-nav');if(d)d.style.display='none';document.body.style.paddingBottom='0';return true;})()",
+            null
+        )
+    }
+
+    private fun syncNativeBottomNavigation() {
+        val route = webView.url?.substringAfter('#', "home")?.substringBefore('/') ?: "home"
+        nativeBottomNavigation.selectedItemId = when (route) {
+            "courses", "course", "lesson", "appendix" -> R.id.nav_courses
+            "my-learning" -> R.id.nav_learning
+            "library" -> R.id.nav_library
+            "profile" -> R.id.nav_profile
+            else -> R.id.nav_home
+        }
     }
 
     private fun resolveLaunchUrl(launchIntent: Intent?): String {

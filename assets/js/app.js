@@ -1051,7 +1051,7 @@
       appRoot.innerHTML = renderCourseDetail(route.courseId);
     } else if (route.view === 'my-learning') {
       appRoot.innerHTML = renderMyLearning();
-    }    } else if (route.view === 'profile') {
+    } else if (route.view === 'profile') {
       appRoot.innerHTML = renderProfile();
     } else {
       appRoot.innerHTML = renderHome();

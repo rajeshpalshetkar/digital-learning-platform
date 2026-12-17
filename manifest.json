@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Digital Learning Academy",
-  "short_name": "DLA Academy",
-  "description": "Practical courses, Marathi Google News Mastery handbook, digital library and audio lessons by Prasiddh Bharat.",
+  "name": "Security Training Academy",
+  "short_name": "Security Academy",
+  "description": "Professional security guard and supervisor training by Prasiddh Bharat.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

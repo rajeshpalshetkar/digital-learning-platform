@@ -1,108 +1,11 @@
 window.DLA_CATALOG = {
   categories: [
     { id: 'all', label: { en: 'All Topics', hi: 'सभी विषय', mr: 'सर्व विषय' } },
-    { id: 'journalism', label: { en: 'Journalism & SEO', hi: 'पत्रकारिता व SEO', mr: 'पत्रकारिता व SEO' } },
-    { id: 'ai', label: { en: 'AI & Automation', hi: 'AI व ऑटोमेशन', mr: 'AI व ऑटोमेशन' } },
-    { id: 'web', label: { en: 'Web Development', hi: 'वेब डेवलपमेंट', mr: 'वेब डेव्हलपमेंट' } },
-    { id: 'marketing', label: { en: 'Digital Marketing', hi: 'डिजिटल मार्केटिंग', mr: 'डिजिटल मार्केटिंग' } },
     { id: 'security', label: { en: 'Security Training', hi: 'सुरक्षा प्रशिक्षण', mr: 'सुरक्षा प्रशिक्षण' } }
   ],
   courses: [
     {
-      id: 'google-news-mastery',
-      number: '01',
-      title: 'Google News Mastery',
-      subtitle: 'Marathi Practical Handbook',
-      category: 'journalism',
-      language: 'Marathi',
-      status: 'available',
-      featured: true,
-      recommended: true,
-      visualClass: 'visual-news',
-      kicker: 'JOURNALISM · SEO',
-      totalParts: 11,
-      totalChapters: 90,
-      estimatedHours: '10.5 hrs',
-      description: 'A practical Marathi handbook on news publishing, technical SEO, Google News eligibility, Schema, Search Console, and Discover readiness.',
-      marathiDescription: 'न्यूज वेबसाइटला Google News, Top Stories आणि Discover साठी तांत्रिकदृष्ट्या आणि संपादकीयदृष्ट्या तयार करण्याचे सविस्तर व्यावहारिक मार्गदर्शन.',
-      directUrl: './courses/google-news-mastery/'
-    },
-    {
-      id: 'ai-mastery',
-      number: '02',
-      title: 'AI Mastery',
-      subtitle: 'Tools & Practical Automation',
-      category: 'ai',
-      language: 'English / Marathi',
-      status: 'planned',
-      featured: false,
-      recommended: true,
-      visualClass: 'visual-ai',
-      kicker: 'TOOLS · AUTOMATION',
-      totalParts: 6,
-      totalChapters: 42,
-      estimatedHours: '6 hrs',
-      description: 'Understand practical AI tools, structured prompting, and turn ideas into reliable daily productivity workflows.',
-      plannedModules: [
-        'Foundations of Modern AI Assistants',
-        'Structured Prompt Engineering for Writing & Research',
-        'Document & Workflow Automation',
-        'Editorial Fact-Checking with AI Safety Controls',
-        'No-Code Productivity Integrations',
-        'Capstone: Building Your Personal AI Assistant Flow'
-      ]
-    },
-    {
-      id: 'web-development',
-      number: '03',
-      title: 'Web Development',
-      subtitle: 'HTML5, CSS3 & Modern Web Apps',
-      category: 'web',
-      language: 'English',
-      status: 'planned',
-      featured: false,
-      recommended: true,
-      visualClass: 'visual-web',
-      kicker: 'CODE · CREATE',
-      totalParts: 8,
-      totalChapters: 56,
-      estimatedHours: '9 hrs',
-      description: 'Learn the foundations of building fast, accessible, responsive websites, PWAs, and modern web applications.',
-      plannedModules: [
-        'Semantic HTML5 & Accessibility Essentials',
-        'Responsive CSS3, Grid & Mobile-First Design',
-        'Modern JavaScript Fundamentals & DOM Architecture',
-        'Progressive Web Apps & Offline Caching',
-        'Performance Optimization & Core Web Vitals',
-        'Static Deployment on GitHub Pages & Cloudflare'
-      ]
-    },
-    {
-      id: 'digital-marketing',
-      number: '04',
-      title: 'Digital Marketing',
-      subtitle: 'SEO, Content & Brand Growth',
-      category: 'marketing',
-      language: 'English / Hindi',
-      status: 'planned',
-      featured: false,
-      recommended: false,
-      visualClass: 'visual-marketing',
-      kicker: 'GROW · CONNECT',
-      totalParts: 7,
-      totalChapters: 48,
-      estimatedHours: '7 hrs',
-      description: 'Explore organic search strategy, content distribution, social media systems, and sustainable digital brand building.',
-      plannedModules: [
-        'Digital Brand Positioning & Audience Mapping',
-        'Content Strategy & Editorial Calendars',
-        'Search Engine Optimization Foundations',
-        'Social Distribution & Community Trust',
-        'Analytics, Attribution & Measurement'
-      ]
-    },
-    {
-      id: 'security-guard-training', number: '05',
+      id: 'security-guard-training', number: '01',
       title: 'Professional Security Guard Training', subtitle: '36-Lesson Field Training Programme',
       category: 'security', language: 'English', status: 'available', featured: false, recommended: true,
       visualClass: 'visual-security', kicker: 'SECURITY · PROFESSIONAL',
@@ -111,7 +14,7 @@ window.DLA_CATALOG = {
       directUrl: './#course/security-guard-training'
     },
     {
-      id: 'security-supervisor-training', number: '06',
+      id: 'security-supervisor-training', number: '02',
       title: 'Security Supervisor Training', subtitle: 'Leadership & Site Operations',
       category: 'security', language: 'English', status: 'planned', featured: false, recommended: false,
       visualClass: 'visual-security', kicker: 'LEADERSHIP · OPERATIONS',
@@ -120,7 +23,7 @@ window.DLA_CATALOG = {
       plannedModules: ['Supervisor Role & Leadership','Manpower Deployment & Rostering','Site Inspections & Quality Control','Incident Command & Client Reporting','Training, Discipline & Team Development','Operational Review & Assessment']
     },
     {
-      id: 'cctv-control-room', number: '07',
+      id: 'cctv-control-room', number: '03',
       title: 'CCTV & Control Room Operations', subtitle: 'Monitoring, Recording & Response',
       category: 'security', language: 'English', status: 'planned', featured: false, recommended: false,
       visualClass: 'visual-security', kicker: 'CCTV · CONTROL ROOM',
@@ -129,7 +32,7 @@ window.DLA_CATALOG = {
       plannedModules: ['CCTV System Fundamentals','Monitoring & Control Room Procedures','Alarm Handling & Incident Coordination','Recording, Privacy & Evidence Handling']
     },
     {
-      id: 'fire-emergency-response', number: '08',
+      id: 'fire-emergency-response', number: '04',
       title: 'Fire Safety & Emergency Response', subtitle: 'Preparedness & Safe Evacuation',
       category: 'security', language: 'English', status: 'planned', featured: false, recommended: false,
       visualClass: 'visual-security', kicker: 'FIRE · EMERGENCY',
@@ -138,7 +41,7 @@ window.DLA_CATALOG = {
       plannedModules: ['Fire Prevention & Risk Awareness','Fire Alarm & Initial Response','Evacuation & Emergency Coordination','Drills, Readiness & Incident Review']
     },
     {
-      id: 'hospital-security', number: '09',
+      id: 'hospital-security', number: '05',
       title: 'Hospital Security Operations', subtitle: 'Healthcare Facility Security',
       category: 'security', language: 'English', status: 'planned', featured: false, recommended: false,
       visualClass: 'visual-security', kicker: 'HOSPITAL · SECURITY',
@@ -147,7 +50,7 @@ window.DLA_CATALOG = {
       plannedModules: ['Hospital Security Fundamentals','Patient, Visitor & Restricted-Area Control','Emergency Department & Critical Incident Support','Hospital Records, Coordination & Service']
     },
     {
-      id: 'society-industrial-security', number: '10',
+      id: 'society-industrial-security', number: '06',
       title: 'Society & Industrial Security', subtitle: 'Residential & Industrial Site Operations',
       category: 'security', language: 'English', status: 'planned', featured: false, recommended: false,
       visualClass: 'visual-security', kicker: 'SOCIETY · INDUSTRIAL',
@@ -155,29 +58,6 @@ window.DLA_CATALOG = {
       description: 'Residential community operations and industrial site controls, including visitor, vehicle, material and perimeter security.',
       plannedModules: ['Residential Society Security','Gate, Visitor & Community Operations','Industrial Site & Material Security','Integrated Site Risk & Emergency Practices']
     },
-    {
-      id: 'blogger-mastery',
-      number: '06',
-      title: 'Blogger Mastery',
-      subtitle: 'Independent Publishing on Blogspot',
-      category: 'journalism',
-      language: 'Marathi / Hindi',
-      status: 'planned',
-      featured: false,
-      recommended: false,
-      visualClass: 'visual-books',
-      kicker: 'PUBLISH · BLOGGING',
-      totalParts: 6,
-      totalChapters: 40,
-      estimatedHours: '5.5 hrs',
-      description: 'Build fast, SEO-ready blogs and regional portals using custom Blogger templates, clean structured data, and custom domains.',
-      plannedModules: [
-        'Custom Domain & HTTPS Setup for Blogger',
-        'Clean Theme Customization & Core Web Vitals',
-        'Labels, Permalinks & Search Description Optimization',
-        'Search Console Indexing & Sitemap Management'
-      ]
-    }
   ],
   library: [
     {

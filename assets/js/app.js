@@ -488,6 +488,11 @@
       else if (course.appendices && course.appendices.length) nextTarget = `appendix/${course.id}/${course.appendices[0].id}`;
     }
 
+    const lessonLanguage = state.preferences.language === 'hi' && item.translations && item.translations.hi ? 'hi' : 'en';
+    if (!isAppendix && item.translations && item.translations[lessonLanguage]) {
+      item = { ...item, ...item.translations[lessonLanguage] };
+    }
+
     const done = !isAppendix && store.isChapterCompleted(course.id, item.num);
     const bookmarked = !isAppendix && store.isChapterBookmarked(course.id, item.num);
     const readerTheme = state.preferences.readerTheme || 'light';
@@ -519,6 +524,14 @@
         </header>
 
         <article class="reader-article view-enter">
+          ${
+            !isAppendix && item.translations && item.translations.hi
+              ? `<div class="reader-language-switch" role="group" aria-label="Lesson language" style="display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;">
+                  <button type="button" class="segmented-btn ${lessonLanguage === 'en' ? 'active' : ''}" data-set-lang="en" aria-pressed="${lessonLanguage === 'en'}">English</button>
+                  <button type="button" class="segmented-btn ${lessonLanguage === 'hi' ? 'active' : ''}" data-set-lang="hi" aria-pressed="${lessonLanguage === 'hi'}">हिन्दी</button>
+                </div>`
+              : ''
+          }
           <div class="meta-line">
             <strong>${isAppendix ? escapeHtml(item.code) : `${escapeHtml(item.partCode)} · प्रकरण ${String(item.num).padStart(2, '0')} / ${course.totalChapters}`}</strong>
             <span>·</span>

@@ -28,7 +28,9 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.snackbar.Snackbar
 
-class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {\n\n    companion object {\n        private const val DEMO_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741"\n    }
+class MainActivity : AppCompatActivity(), WebViewClientManager.Callbacks {
+
+    companion object {\n        private const val DEMO_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741"\n    }
 
     private lateinit var rootContainer: CoordinatorLayout
     private lateinit var mainContentContainer: FrameLayout

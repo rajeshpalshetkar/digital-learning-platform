@@ -223,230 +223,53 @@
 
   function renderHome() {
     const state = store.getState();
-    const gnews = coursesData['google-news-mastery'];
-    const last = state.lastLesson || { courseId: 'google-news-mastery', chapterNum: 1 };
-    const lastCh = gnews.chapters.find((c) => c.num === Number(last.chapterNum)) || gnews.chapters[0];
-    const progress = getCourseProgress('google-news-mastery');
-
     const query = searchQuery.trim().toLowerCase();
-    let searchResultsHtml = '';
-    if (query) {
-      const matchedCourses = catalog.courses.filter(
-        (c) =>
-          c.title.toLowerCase().includes(query) ||
-          c.description.toLowerCase().includes(query) ||
-          c.subtitle.toLowerCase().includes(query)
-      );
-      const matchedChapters = gnews.chapters
-        .filter(
-          (ch) =>
-            ch.title.toLowerCase().includes(query) ||
-            ch.partTitle.toLowerCase().includes(query) ||
-            ch.focus.toLowerCase().includes(query) ||
-            String(ch.num) === query
-        )
-        .slice(0, 8);
-      const matchedLibrary = catalog.library.filter(
-        (item) =>
-          item.title.toLowerCase().includes(query) ||
-          item.description.toLowerCase().includes(query)
-      );
-
-      searchResultsHtml = `
-        <section class="section-block">
-          <div class="section-header">
-            <h2 class="section-title">Search Results</h2>
-            <span class="meta-line tabular-nums">${matchedCourses.length + matchedChapters.length + matchedLibrary.length} matches</span>
-          </div>
-          ${
-            matchedCourses.length + matchedChapters.length + matchedLibrary.length === 0
-              ? `<div class="surface-card" style="padding:20px;color:var(--ink-muted)">${escapeHtml(t('noResults'))}</div>`
-              : `<div class="surface-card">
-                  ${matchedCourses
-                    .map(
-                      (c) => `<button type="button" class="list-row" data-open-course="${escapeHtml(c.id)}">
-                        <span class="row-badge">${escapeHtml(c.number)}</span>
-                        <span class="row-content">
-                          <span class="row-title">${escapeHtml(c.title)}</span>
-                          <span class="meta-line">Course · ${escapeHtml(c.subtitle)}</span>
-                        </span>
-                      </button>`
-                    )
-                    .join('')}
-                  ${matchedChapters
-                    .map(
-                      (ch) => `<button type="button" class="list-row" data-open-lesson="google-news-mastery:${ch.num}">
-                        <span class="row-badge tabular-nums">${String(ch.num).padStart(2, '0')}</span>
-                        <span class="row-content">
-                          <span class="row-title">${escapeHtml(ch.title)}</span>
-                          <span class="meta-line">Google News Mastery · ${escapeHtml(ch.partTitle)}</span>
-                        </span>
-                      </button>`
-                    )
-                    .join('')}
-                  ${matchedLibrary
-                    .map(
-                      (item) => `<button type="button" class="list-row" data-open-library="${escapeHtml(item.id)}">
-                        <span class="row-badge">LIB</span>
-                        <span class="row-content">
-                          <span class="row-title">${escapeHtml(item.title)}</span>
-                          <span class="meta-line">${escapeHtml(item.typeLabel)} · ${escapeHtml(item.access === 'free' ? t('freeLabel') : t('premiumLabel'))}</span>
-                        </span>
-                      </button>`
-                    )
-                    .join('')}
-                </div>`
-          }
-        </section>
-      `;
-    }
-
-    const filteredCourses =
-      homeCategory === 'all'
-        ? catalog.courses
-        : catalog.courses.filter((c) => c.category === homeCategory);
-
-    const recentChapters = [gnews.chapters[0], gnews.chapters[13], gnews.chapters[27], gnews.chapters[34], gnews.chapters[68]];
-    const previewLibrary = catalog.library.slice(0, 3);
-
+    const matchedCourses = query ? catalog.courses.filter((c) =>
+      [c.title,c.description,c.subtitle].some((v) => String(v || '').toLowerCase().includes(query))
+    ) : [];
+    const filteredCourses = homeCategory === 'all' ? catalog.courses : catalog.courses.filter((c) => c.category === homeCategory);
+    const featured = filteredCourses.filter((c) => c.featured);
     return `
       <div class="view-enter">
         <section class="hero-dashboard">
           <div>
             <div class="hero-kicker">${escapeHtml(t('welcomeTag'))}</div>
             <h1 class="hero-title">${escapeHtml(t('welcomeHeadline'))}</h1>
-            <p class="hero-subtitle">Welcome back, <strong>${escapeHtml(state.guestProfile.name)}</strong>. ${escapeHtml(t('welcomeSub'))}</p>
+            <p class="hero-subtitle">${escapeHtml(t('welcomeSub'))}</p>
+            <div class="meta-line" style="color:#d5ad68;margin-top:12px;"><strong>TRAIN TO PROTECT · LEAD WITH CONFIDENCE</strong></div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <div class="surface-card" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);padding:16px;color:#fff;">
-              <div class="meta-line" style="color:#d5ad68;"><strong>PRIORITY HANDBOOK</strong> · 11 PARTS · 90 CHAPTERS</div>
-              <div style="font-family:var(--font-display);font-weight:800;font-size:18px;margin:6px 0;">Google News Mastery</div>
-              <div style="font-size:13px;color:#cbd5e1;margin-bottom:12px;">${escapeHtml(gnews.subtitle)} · ${progress.completed}/${progress.total} ${escapeHtml(t('completedLabel'))}</div>
-              <button type="button" class="btn-gold" style="width:100%;" data-open-course="google-news-mastery">
-                ${progress.completed > 0 ? escapeHtml(t('continueLearning')) : escapeHtml(t('startLearningBtn'))} →
-              </button>
-            </div>
+          <div class="surface-card" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);padding:18px;color:#fff;">
+            <div class="meta-line" style="color:#d5ad68;"><strong>PROFESSIONAL LEARNING PATHWAYS</strong></div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:22px;margin:8px 0;">Security Guard & Supervisor Academy</div>
+            <p style="font-size:13px;color:#cbd5e1;margin:0;">Practical knowledge for safer, more professional security operations.</p>
           </div>
         </section>
-
         <section class="section-block">
-          <div class="search-box">
-            ${icons('search')}
+          <div class="search-box">${icons('search')}
             <input type="search" id="home-search-input" class="search-input" value="${escapeHtml(searchQuery)}" placeholder="${escapeHtml(t('searchPlaceholder'))}" aria-label="${escapeHtml(t('searchPlaceholder'))}">
             ${searchQuery ? `<button type="button" class="search-clear" id="clear-search-btn" aria-label="Clear search">${icons('close')}</button>` : ''}
           </div>
         </section>
-
-        ${searchResultsHtml}
-
-        <section class="continue-card">
-          <div class="continue-top">
-            <div>
-              <div class="meta-line"><strong>${escapeHtml(t('continueLearning'))}</strong> · Google News Mastery</div>
-              <h2 style="font-family:var(--font-display);font-weight:800;font-size:17px;margin:6px 0 4px;">
-                ${String(lastCh.num).padStart(2, '0')}. ${escapeHtml(lastCh.title)}
-              </h2>
-              <div class="meta-line">${escapeHtml(lastCh.partCode)} · ${escapeHtml(lastCh.partTitle)} · ${lastCh.minutes} min read</div>
-            </div>
-            <span class="meta-line tabular-nums"><strong>${progress.percent}%</strong></span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${progress.percent}%"></div></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn-primary-sm" data-open-lesson="google-news-mastery:${lastCh.num}">${escapeHtml(t('resumeBtn'))} →</button>
-            <button type="button" class="btn-outline" data-open-course="google-news-mastery">All 90 Chapters</button>
-          </div>
-        </section>
-
+        ${query ? `<section class="section-block"><div class="section-header"><h2 class="section-title">Search Results</h2><span class="meta-line">${matchedCourses.length} courses</span></div><div class="card-grid">${matchedCourses.map(renderCourseCard).join('') || '<p class="section-desc">No matching security training found.</p>'}</div></section>` : ''}
         <section class="section-block">
-          <div class="section-header">
-            <div>
-              <h2 class="section-title">${escapeHtml(t('categoriesTitle'))}</h2>
-            </div>
-            <button type="button" class="text-action-btn" data-nav="courses">${escapeHtml(t('exploreAll'))} →</button>
+          <div class="section-header"><div><h2 class="section-title">${escapeHtml(t('categoriesTitle'))}</h2><p class="section-desc">Choose the role or operational skill you want to strengthen.</p></div><button type="button" class="text-action-btn" data-nav="courses">${escapeHtml(t('exploreAll'))} →</button></div>
+          <div class="filter-bar" role="tablist" aria-label="Security training categories">
+            ${catalog.categories.map((cat) => `<button type="button" class="filter-btn ${homeCategory === cat.id ? 'active' : ''}" data-home-cat="${escapeHtml(cat.id)}">${escapeHtml(getCategoryLabel(cat))}</button>`).join('')}
           </div>
-          <div class="filter-bar" role="tablist" aria-label="${escapeHtml(t('categoriesTitle'))}">
-            ${catalog.categories
-              .map(
-                (cat) => `<button type="button" class="filter-btn ${homeCategory === cat.id ? 'active' : ''}" data-home-cat="${escapeHtml(cat.id)}">${escapeHtml(getCategoryLabel(cat))}</button>`
-              )
-              .join('')}
-          </div>
-          <div class="section-header" style="margin-top:6px;">
-            <div>
-              <h3 class="section-title">${homeCategory === 'all' ? escapeHtml(t('featuredCourses')) + ' & ' + escapeHtml(t('recommendedCourses')) : escapeHtml(getCategoryLabel(catalog.categories.find((c) => c.id === homeCategory)))}</h3>
-            </div>
-          </div>
-          <div class="card-grid">
-            ${filteredCourses.map(renderCourseCard).join('')}
-          </div>
+          <div class="card-grid">${featured.map(renderCourseCard).join('')}</div>
         </section>
-
         <section class="section-block">
-          <div class="section-header">
-            <div>
-              <h2 class="section-title">${escapeHtml(t('recentLessons'))}</h2>
-              <p class="section-desc">Jump straight into distraction-free reading</p>
-            </div>
-            <button type="button" class="text-action-btn" data-open-course="google-news-mastery">${escapeHtml(t('exploreAll'))} →</button>
-          </div>
-          <div class="surface-card">
-            ${recentChapters
-              .map((ch) => {
-                const done = store.isChapterCompleted('google-news-mastery', ch.num);
-                return `
-                  <button type="button" class="list-row" data-open-lesson="google-news-mastery:${ch.num}">
-                    <span class="row-badge tabular-nums ${done ? 'done' : ''}">${done ? icons('check') : String(ch.num).padStart(2, '0')}</span>
-                    <span class="row-content">
-                      <span class="row-title">${escapeHtml(ch.title)}</span>
-                      <span class="meta-line">${escapeHtml(ch.partCode)} · ${escapeHtml(ch.partTitle)} · ${ch.minutes} min</span>
-                    </span>
-                  </button>
-                `;
-              })
-              .join('')}
-          </div>
+          <div class="section-header"><h2 class="section-title">All Security Training</h2><button type="button" class="text-action-btn" data-nav="courses">View all →</button></div>
+          <div class="card-grid">${filteredCourses.filter((c) => !c.featured).map(renderCourseCard).join('')}</div>
         </section>
-
         <section class="section-block">
-          <div class="section-header">
-            <div>
-              <h2 class="section-title">${escapeHtml(t('libraryPreviewTitle'))}</h2>
-            </div>
-            <button type="button" class="text-action-btn" data-nav="library">${escapeHtml(t('exploreAll'))} →</button>
-          </div>
-          <div class="surface-card">
-            ${previewLibrary
-              .map(
-                (item) => `<button type="button" class="list-row" data-open-library="${escapeHtml(item.id)}">
-                  <span class="row-badge">${item.type === 'audio' ? icons('play') : 'DOC'}</span>
-                  <span class="row-content">
-                    <span class="row-title">${escapeHtml(item.title)}</span>
-                    <span class="meta-line"><strong>${escapeHtml(item.access === 'free' ? t('freeLabel') : t('premiumLabel'))}</strong> · ${escapeHtml(item.typeLabel)} · ${escapeHtml(item.meta)}</span>
-                  </span>
-                </button>`
-              )
-              .join('')}
-          </div>
-        </section>
-
-        <section class="section-block">
-          <div class="section-header">
-            <h2 class="section-title">${escapeHtml(t('announcementsTitle'))}</h2>
-          </div>
+          <div class="section-header"><h2 class="section-title">${escapeHtml(t('announcementsTitle'))}</h2></div>
           <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));">
-            ${catalog.announcements
-              .map(
-                (ann) => `<article class="surface-card" style="padding:18px;">
-                  <div class="meta-line"><strong>${escapeHtml(ann.date)}</strong></div>
-                  <h3 style="font-family:var(--font-display);font-weight:800;font-size:16px;margin:8px 0 6px;">${escapeHtml(ann.title)}</h3>
-                  <p style="font-size:13px;color:var(--ink-muted);margin:0;">${escapeHtml(ann.body)}</p>
-                </article>`
-              )
-              .join('')}
+            ${catalog.announcements.map((ann) => `<article class="surface-card" style="padding:18px;"><div class="meta-line"><strong>${escapeHtml(ann.date)}</strong></div><h3 style="font-family:var(--font-display);font-weight:800;font-size:16px;margin:8px 0 6px;">${escapeHtml(ann.title)}</h3><p style="font-size:13px;color:var(--ink-muted);margin:0;">${escapeHtml(ann.body)}</p></article>`).join('')}
           </div>
         </section>
-      </div>
-    `;
+        <p class="section-desc" style="text-align:center;margin:28px 0;">Training content is educational guidance and does not represent government or PSARA accreditation.</p>
+      </div>`;
   }
 
   function renderCourses() {
@@ -1047,7 +870,7 @@
           </div>
           ${
             !isStandalone && deferredInstallPrompt
-              ? `<button type="button" class="btn-gold" id="profile-install-btn" style="margin-bottom:12px;">${icons('download')} <span>Install Digital Learning Academy</span></button>`
+              ? `<button type="button" class="btn-gold" id="profile-install-btn" style="margin-bottom:12px;">${icons('download')} <span>Install Security Training Academy</span></button>`
               : ''
           }
           <div style="font-size:13px;color:var(--ink-muted);line-height:1.6;">
@@ -1072,7 +895,7 @@
         <section class="setting-group">
           <h2 style="font-family:var(--font-display);font-weight:800;font-size:16px;margin:0 0 10px;">About & Legal</h2>
           <div class="meta-line" style="margin-bottom:10px;">
-            <strong>Digital Learning Academy</strong> · Version 1.0
+            <strong>Security Training Academy</strong> · Version 1.0
           </div>
           <p style="font-size:13px;color:var(--ink-muted);line-height:1.6;margin:0 0 12px;">
             An educational initiative by Prasiddh Bharat. The app currently uses a guest profile and stores learning progress and preferences on this device. Account sign-in and account deletion are not available yet.
@@ -1087,7 +910,7 @@
         <section class="setting-group">
           <h2 style="font-family:var(--font-display);font-weight:800;font-size:16px;margin:0 0 8px;">Help & Contact</h2>
           <p style="font-size:13px;color:var(--ink-muted);margin:0 0 8px;">
-            <strong>Digital Learning Academy</strong> is an educational initiative by <strong>Prasiddh Bharat</strong>.
+            <strong>Security Training Academy</strong> is an educational initiative by <strong>Prasiddh Bharat</strong>.
           </p>
           <div class="meta-line">
             <span>Portal: academy.prasiddhbharat.com</span>
@@ -1344,7 +1167,7 @@
     if (choice && choice.outcome === 'accepted') {
       isStandalone = true;
       deferredInstallPrompt = null;
-      showToast('Installing Digital Learning Academy...');
+      showToast('Installing Security Training Academy...');
       render();
     }
   }
@@ -1535,7 +1358,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'digital-learning-academy-progress.json';
+      a.download = 'security-training-academy-progress.json';
       a.click();
       URL.revokeObjectURL(url);
       showToast('Progress exported');

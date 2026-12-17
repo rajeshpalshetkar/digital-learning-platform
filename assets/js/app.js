@@ -85,7 +85,7 @@
     if (view === 'appendix' && parts[1] && parts[2]) {
       return { view: 'appendix', courseId: parts[1], appendixId: parts[2] };
     }
-    if (['home', 'courses', 'my-learning', 'library', 'profile'].includes(view)) {
+    if (['home', 'courses', 'my-learning', 'profile'].includes(view)) {
       return { view };
     }
     return { view: 'home' };
@@ -870,7 +870,7 @@
         <div class="toc-drawer-panel" role="dialog" aria-modal="true" aria-label="Table of Contents">
           <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
             <div>
-              <div style="font-family:var(--font-display);font-weight:800;font-size:16px;">अनुक्रमणिका (90 Chapters)</div>
+              <div style="font-family:var(--font-display);font-weight:800;font-size:16px;">Security Course Contents · ${course.totalChapters} Lessons</div>
               <div class="meta-line">${escapeHtml(course.title)}</div>
             </div>
             <button type="button" class="icon-btn" id="close-modal-btn" aria-label="Close drawer">${icons('close')}</button>
@@ -1051,9 +1051,7 @@
       appRoot.innerHTML = renderCourseDetail(route.courseId);
     } else if (route.view === 'my-learning') {
       appRoot.innerHTML = renderMyLearning();
-    } else if (route.view === 'library') {
-      appRoot.innerHTML = renderLibrary();
-    } else if (route.view === 'profile') {
+    }    } else if (route.view === 'profile') {
       appRoot.innerHTML = renderProfile();
     } else {
       appRoot.innerHTML = renderHome();
@@ -1233,7 +1231,7 @@
 
     if (target.closest('#reader-toc-btn')) {
       const route = parseRoute();
-      openTocDrawer(route.courseId || 'google-news-mastery', route.chapterNum || 1);
+      openTocDrawer(route.courseId || 'security-guard-training', route.chapterNum || 1);
       return;
     }
 

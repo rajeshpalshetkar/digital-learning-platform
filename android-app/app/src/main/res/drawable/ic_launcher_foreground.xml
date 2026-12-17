@@ -4,26 +4,31 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Outer gold emblem ring inside adaptive safe zone -->
+
+    <!-- Gold shield outline -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M54,23A31,31 0 1,1 53.99,23Z"
-        android:strokeWidth="2.5"
-        android:strokeColor="@color/dla_gold" />
-    <!-- Open book left page -->
+        android:pathData="M54,18 L80,28 L78,56 C76,72 65,84 54,91 C43,84 32,72 30,56 L28,28 Z"
+        android:strokeColor="@color/dla_gold"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round" />
+
+    <!-- Inner shield panel -->
+    <path
+        android:fillColor="#17243A"
+        android:pathData="M54,27 L72,34 L70,55 C68,67 61,76 54,81 C47,76 40,67 38,55 L36,34 Z" />
+
+    <!-- Security check mark -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M42,53 L50,61 L67,43"
+        android:strokeColor="@color/dla_gold"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Small academy star -->
     <path
         android:fillColor="@color/dla_gold"
-        android:pathData="M34,42C39,40 46,40.5 52,44L52,66C46,62.5 39,62 34,64Z" />
-    <!-- Open book right page -->
-    <path
-        android:fillColor="@color/dla_cream"
-        android:pathData="M74,42C69,40 62,40.5 56,44L56,66C62,62.5 69,62 74,64Z" />
-    <!-- Gold bookmark ribbon / spine accent -->
-    <path
-        android:fillColor="@color/dla_gold"
-        android:pathData="M52.8,43.5h2.4v24h-2.4z" />
-    <!-- Subtle academic star accent above book -->
-    <path
-        android:fillColor="@color/dla_gold"
-        android:pathData="M54,31L55.6,34.8L59.5,35.1L56.5,37.7L57.4,41.5L54,39.4L50.6,41.5L51.5,37.7L48.5,35.1L52.4,34.8Z" />
+        android:pathData="M54,10 L56,14 L60,15 L56,18 L57,22 L54,20 L51,22 L52,18 L48,15 L52,14 Z" />
 </vector>
